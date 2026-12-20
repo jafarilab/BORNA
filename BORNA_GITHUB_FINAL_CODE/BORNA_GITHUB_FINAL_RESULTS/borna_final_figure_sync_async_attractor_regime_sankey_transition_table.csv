@@ -1,0 +1,5 @@
+﻿synchronous_type \ asynchronous_type,Single fixed point,Multiple fixed points,Cyclic only,Mixed (fixed point + cycle)
+Single fixed point,24,0,0,0
+Multiple fixed points,0,24,0,0
+Cyclic only,0,0,30,0
+Mixed (fixed point + cycle),7,2,0,8

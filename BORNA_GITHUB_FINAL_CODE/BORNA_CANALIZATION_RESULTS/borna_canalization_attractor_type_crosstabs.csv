@@ -1,0 +1,9 @@
+﻿scheme,network_canalization_class,Cyclic only,Mixed (fixed point + cycle),Multiple fixed points,Single fixed point
+sync,one constant rule,4,0,4,12
+sync,one single-input plus one two-input nested canalizing rule,12,8,8,4
+sync,two single-input canalizing rules,3,2,2,0
+sync,two two-input nested canalizing rules,11,7,10,8
+async,one constant rule,4,0,4,12
+async,one single-input plus one two-input nested canalizing rule,12,4,8,8
+async,two single-input canalizing rules,3,0,4,0
+async,two two-input nested canalizing rules,11,4,10,11

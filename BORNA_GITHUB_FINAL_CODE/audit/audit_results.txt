@@ -1,0 +1,52 @@
+[OK ] A1 labelled signed digraphs 3^4: 81
+[OK ] A2 fixed by swap: 9
+[OK ] A3 non-isomorphic graphs: 45
+[OK ] A4 labelled connected: 72
+[OK ] A5 connected fixed by swap: 6
+[OK ] A6 connected non-isomorphic graphs: 39
+[OK ] A7 graphs per class: [2, 3, 4, 4, 8, 8, 10]
+[OK ] A8 symmetric graphs per class: [0, 2, 0, 0, 0, 0, 4]
+[OK ] B1 labelled connected networks: 180
+[OK ] B2 fixed by swap: 10
+[OK ] B3 networks up to relabelling: 95
+[OK ] B4 networks per class: [4, 3, 4, 16, 16, 16, 36]
+[OK ] B5 catalogue equals all sign-definite connected networks: True
+[OK ] B6 classes if 0/1 mirrors are merged: 53
+[OK ] C1 labelled attractor configurations: 51
+[OK ] C2 configurations up to relabelling: 35
+[OK ] C3 sync configurations realised: 27
+[OK ] C4 async configurations realised: 20
+[OK ] C5 sync types (single FP, multi FP, cyclic, mixed): [24, 24, 30, 17]
+[OK ] C6 async types: [31, 26, 30, 8]
+[OK ] C7 async networks with 1/2/3 attractors: [61, 27, 7]
+[OK ] C8 async: fixed point present: 65
+[OK ] C9 async: non-singleton component present: 38
+[OK ] C10 async max attractor size 1/2/3/4: [57, 20, 3, 15]
+[OK ] C11 sync single FP -> async single FP: 24
+[OK ] C12 sync multi FP -> async multi FP: 24
+[OK ] C13 sync cyclic -> async cyclic: 30
+[OK ] C14 sync mixed -> async mixed / multi FP / single FP: [8, 2, 7]
+[OK ] C15 no network without a sync cycle gains an async cyclic component: 0
+[OK ] C16 fixed points identical under both schemes (all networks): True
+[OK ] F1 truth-table file holds exactly the 95 independent networks: True
+[OK ] F4 sync features computed / retained: [22, 20]
+[OK ] F5 async features computed / retained: [41, 38]
+[OK ] G1 sync cluster x type table: [[0, 0, 15, 8], [24, 4, 0, 0], [0, 26, 0, 0], [0, 0, 9, 9]]
+      sync silhouette: {2: 0.363, 3: 0.381, 4: 0.442, 5: 0.482, 6: 0.506, 7: 0.507, 8: 0.526}
+      sync K=4 stability over 50 other seeds: min ARI 1.000, share identical 1.00
+      sync distinct feature vectors among 95 networks: 27
+[OK ] G1 async cluster x type table: [[0, 26, 0, 0], [0, 0, 15, 8], [31, 0, 0, 0], [0, 0, 15, 0]]
+      async silhouette: {2: 0.42, 3: 0.439, 4: 0.479, 5: 0.511, 6: 0.562, 7: 0.571, 8: 0.576}
+      async K=4 stability over 50 other seeds: min ARI 0.938, share identical 0.88
+      async distinct feature vectors among 95 networks: 27
+[OK ] G2 sync silhouette K=2..8 as in S3: [0.363, 0.381, 0.442, 0.482, 0.506, 0.507, 0.526]
+[OK ] G3 async silhouette K=2..8 as in S3: [0.42, 0.439, 0.479, 0.511, 0.562, 0.571, 0.576]
+      sync PC1 (39.4% var) top loadings: [('Basin Size Variance', 0.78), ('Max Basin Size', -0.25), ('Number of Attractors', 0.25), ('Avg Basin Size', -0.22)]
+      sync PC2 (28.8% var) top loadings: [('Derrida Coefficient', 0.67), ('Basin Size Variance', -0.34), ('Max Attractor Length', 0.27), ('Avg Attractor Length', 0.23)]
+      sync clusters 1 vs 4, feature means:
+    Number of Attractors  Number of Fixed Points  Number of Limit Cycles  Max Basin Size  Basin Size Variance  Maximum Transient Length  Garden of Eden Count
+cl                                                                                                                                                           
+1                    2.0                    1.65                    0.35             3.0                 1.00                      1.35                   1.3
+4                    2.5                    2.00                    0.50             2.0                 0.11                      0.89                   1.0
+
+37 of 37 checks passed

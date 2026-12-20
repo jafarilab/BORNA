@@ -1,0 +1,9 @@
+﻿scheme,network_canalization_class,network_count,mean_total_canalizing_depth,mean_total_essential_inputs,mean_number_of_attractors,mean_number_of_fixed_points,mean_number_of_cycles_or_traps,mean_max_attractor_length,dominant_attractor_type
+sync,one constant rule,20,1.8,1.8,1.2,1.0,0.2,1.2,Single fixed point
+sync,one single-input plus one two-input nested canalizing rule,32,3.0,3.0,1.625,1.0,0.625,1.75,Cyclic only
+sync,two single-input canalizing rules,7,2.0,2.0,1.8571428571428572,1.1428571428571428,0.7142857142857143,2.0,Cyclic only
+sync,two two-input nested canalizing rules,36,4.0,4.0,1.5555555555555556,1.0555555555555556,0.5,1.6111111111111112,Cyclic only
+async,one constant rule,20,1.8,1.8,1.2,1.0,0.2,1.2,Single fixed point
+async,one single-input plus one two-input nested canalizing rule,32,3.0,3.0,1.5,1.0,0.5,2.0,Cyclic only
+async,two single-input canalizing rules,7,2.0,2.0,1.5714285714285714,1.1428571428571428,0.42857142857142855,2.2857142857142856,Multiple fixed points
+async,two two-input nested canalizing rules,36,4.0,4.0,1.4722222222222223,1.0555555555555556,0.4166666666666667,1.7222222222222223,Single fixed point

@@ -1,0 +1,381 @@
+﻿network_id,class,graph_in_class,graph_global_id,graph_desc,logic_code,rule_A,rule_B,from_state,to_state,update_scheme,selected_node,is_self_loop
+1,1,1,1,C1-G1,AA,A' = 1,B' = A,00,10,sync,A+B,0
+1,1,1,1,C1-G1,AA,A' = 1,B' = A,01,10,sync,A+B,0
+1,1,1,1,C1-G1,AA,A' = 1,B' = A,10,11,sync,A+B,0
+1,1,1,1,C1-G1,AA,A' = 1,B' = A,11,11,sync,A+B,1
+2,1,1,2,C1-G1,OA,A' = 0,B' = A,00,00,sync,A+B,1
+2,1,1,2,C1-G1,OA,A' = 0,B' = A,01,00,sync,A+B,0
+2,1,1,2,C1-G1,OA,A' = 0,B' = A,10,01,sync,A+B,0
+2,1,1,2,C1-G1,OA,A' = 0,B' = A,11,01,sync,A+B,0
+3,1,2,3,C1-G2,AA,A' = 1,B' = !A,00,11,sync,A+B,0
+3,1,2,3,C1-G2,AA,A' = 1,B' = !A,01,11,sync,A+B,0
+3,1,2,3,C1-G2,AA,A' = 1,B' = !A,10,10,sync,A+B,1
+3,1,2,3,C1-G2,AA,A' = 1,B' = !A,11,10,sync,A+B,0
+4,1,2,4,C1-G2,OA,A' = 0,B' = !A,00,01,sync,A+B,0
+4,1,2,4,C1-G2,OA,A' = 0,B' = !A,01,01,sync,A+B,1
+4,1,2,4,C1-G2,OA,A' = 0,B' = !A,10,00,sync,A+B,0
+4,1,2,4,C1-G2,OA,A' = 0,B' = !A,11,00,sync,A+B,0
+5,2,1,5,C2-G1,AA,A' = B,B' = A,00,00,sync,A+B,1
+5,2,1,5,C2-G1,AA,A' = B,B' = A,01,10,sync,A+B,0
+5,2,1,5,C2-G1,AA,A' = B,B' = A,10,01,sync,A+B,0
+5,2,1,5,C2-G1,AA,A' = B,B' = A,11,11,sync,A+B,1
+6,2,2,6,C2-G2,AA,A' = !B,B' = A,00,10,sync,A+B,0
+6,2,2,6,C2-G2,AA,A' = !B,B' = A,01,00,sync,A+B,0
+6,2,2,6,C2-G2,AA,A' = !B,B' = A,10,11,sync,A+B,0
+6,2,2,6,C2-G2,AA,A' = !B,B' = A,11,01,sync,A+B,0
+7,2,3,7,C2-G3,AA,A' = !B,B' = !A,00,11,sync,A+B,0
+7,2,3,7,C2-G3,AA,A' = !B,B' = !A,01,01,sync,A+B,1
+7,2,3,7,C2-G3,AA,A' = !B,B' = !A,10,10,sync,A+B,1
+7,2,3,7,C2-G3,AA,A' = !B,B' = !A,11,00,sync,A+B,0
+8,3,1,8,C3-G1,AA,A' = A,B' = A,00,00,sync,A+B,1
+8,3,1,8,C3-G1,AA,A' = A,B' = A,01,00,sync,A+B,0
+8,3,1,8,C3-G1,AA,A' = A,B' = A,10,11,sync,A+B,0
+8,3,1,8,C3-G1,AA,A' = A,B' = A,11,11,sync,A+B,1
+9,3,2,9,C3-G2,AA,A' = A,B' = !A,00,01,sync,A+B,0
+9,3,2,9,C3-G2,AA,A' = A,B' = !A,01,01,sync,A+B,1
+9,3,2,9,C3-G2,AA,A' = A,B' = !A,10,10,sync,A+B,1
+9,3,2,9,C3-G2,AA,A' = A,B' = !A,11,10,sync,A+B,0
+10,3,3,10,C3-G3,AA,A' = !A,B' = A,00,10,sync,A+B,0
+10,3,3,10,C3-G3,AA,A' = !A,B' = A,01,10,sync,A+B,0
+10,3,3,10,C3-G3,AA,A' = !A,B' = A,10,01,sync,A+B,0
+10,3,3,10,C3-G3,AA,A' = !A,B' = A,11,01,sync,A+B,0
+11,3,4,11,C3-G4,AA,A' = !A,B' = !A,00,11,sync,A+B,0
+11,3,4,11,C3-G4,AA,A' = !A,B' = !A,01,11,sync,A+B,0
+11,3,4,11,C3-G4,AA,A' = !A,B' = !A,10,00,sync,A+B,0
+11,3,4,11,C3-G4,AA,A' = !A,B' = !A,11,00,sync,A+B,0
+12,4,1,12,C4-G1,AA,A' = A & B,B' = 1,00,01,sync,A+B,0
+12,4,1,12,C4-G1,AA,A' = A & B,B' = 1,01,01,sync,A+B,1
+12,4,1,12,C4-G1,AA,A' = A & B,B' = 1,10,01,sync,A+B,0
+12,4,1,12,C4-G1,AA,A' = A & B,B' = 1,11,11,sync,A+B,1
+13,4,1,13,C4-G1,AO,A' = A & B,B' = 0,00,00,sync,A+B,1
+13,4,1,13,C4-G1,AO,A' = A & B,B' = 0,01,00,sync,A+B,0
+13,4,1,13,C4-G1,AO,A' = A & B,B' = 0,10,00,sync,A+B,0
+13,4,1,13,C4-G1,AO,A' = A & B,B' = 0,11,10,sync,A+B,0
+14,4,1,14,C4-G1,OA,A' = A | B,B' = 1,00,01,sync,A+B,0
+14,4,1,14,C4-G1,OA,A' = A | B,B' = 1,01,11,sync,A+B,0
+14,4,1,14,C4-G1,OA,A' = A | B,B' = 1,10,11,sync,A+B,0
+14,4,1,14,C4-G1,OA,A' = A | B,B' = 1,11,11,sync,A+B,1
+15,4,1,15,C4-G1,OO,A' = A | B,B' = 0,00,00,sync,A+B,1
+15,4,1,15,C4-G1,OO,A' = A | B,B' = 0,01,10,sync,A+B,0
+15,4,1,15,C4-G1,OO,A' = A | B,B' = 0,10,10,sync,A+B,1
+15,4,1,15,C4-G1,OO,A' = A | B,B' = 0,11,10,sync,A+B,0
+16,4,2,16,C4-G2,AA,A' = A & !B,B' = 1,00,01,sync,A+B,0
+16,4,2,16,C4-G2,AA,A' = A & !B,B' = 1,01,01,sync,A+B,1
+16,4,2,16,C4-G2,AA,A' = A & !B,B' = 1,10,11,sync,A+B,0
+16,4,2,16,C4-G2,AA,A' = A & !B,B' = 1,11,01,sync,A+B,0
+17,4,2,17,C4-G2,AO,A' = A & !B,B' = 0,00,00,sync,A+B,1
+17,4,2,17,C4-G2,AO,A' = A & !B,B' = 0,01,00,sync,A+B,0
+17,4,2,17,C4-G2,AO,A' = A & !B,B' = 0,10,10,sync,A+B,1
+17,4,2,17,C4-G2,AO,A' = A & !B,B' = 0,11,00,sync,A+B,0
+18,4,2,18,C4-G2,OA,A' = A | !B,B' = 1,00,11,sync,A+B,0
+18,4,2,18,C4-G2,OA,A' = A | !B,B' = 1,01,01,sync,A+B,1
+18,4,2,18,C4-G2,OA,A' = A | !B,B' = 1,10,11,sync,A+B,0
+18,4,2,18,C4-G2,OA,A' = A | !B,B' = 1,11,11,sync,A+B,1
+19,4,2,19,C4-G2,OO,A' = A | !B,B' = 0,00,10,sync,A+B,0
+19,4,2,19,C4-G2,OO,A' = A | !B,B' = 0,01,00,sync,A+B,0
+19,4,2,19,C4-G2,OO,A' = A | !B,B' = 0,10,10,sync,A+B,1
+19,4,2,19,C4-G2,OO,A' = A | !B,B' = 0,11,10,sync,A+B,0
+20,4,3,20,C4-G3,AA,A' = !A & B,B' = 1,00,01,sync,A+B,0
+20,4,3,20,C4-G3,AA,A' = !A & B,B' = 1,01,11,sync,A+B,0
+20,4,3,20,C4-G3,AA,A' = !A & B,B' = 1,10,01,sync,A+B,0
+20,4,3,20,C4-G3,AA,A' = !A & B,B' = 1,11,01,sync,A+B,0
+21,4,3,21,C4-G3,AO,A' = !A & B,B' = 0,00,00,sync,A+B,1
+21,4,3,21,C4-G3,AO,A' = !A & B,B' = 0,01,10,sync,A+B,0
+21,4,3,21,C4-G3,AO,A' = !A & B,B' = 0,10,00,sync,A+B,0
+21,4,3,21,C4-G3,AO,A' = !A & B,B' = 0,11,00,sync,A+B,0
+22,4,3,22,C4-G3,OA,A' = !A | B,B' = 1,00,11,sync,A+B,0
+22,4,3,22,C4-G3,OA,A' = !A | B,B' = 1,01,11,sync,A+B,0
+22,4,3,22,C4-G3,OA,A' = !A | B,B' = 1,10,01,sync,A+B,0
+22,4,3,22,C4-G3,OA,A' = !A | B,B' = 1,11,11,sync,A+B,1
+23,4,3,23,C4-G3,OO,A' = !A | B,B' = 0,00,10,sync,A+B,0
+23,4,3,23,C4-G3,OO,A' = !A | B,B' = 0,01,10,sync,A+B,0
+23,4,3,23,C4-G3,OO,A' = !A | B,B' = 0,10,00,sync,A+B,0
+23,4,3,23,C4-G3,OO,A' = !A | B,B' = 0,11,10,sync,A+B,0
+24,4,4,24,C4-G4,AA,A' = !A & !B,B' = 1,00,11,sync,A+B,0
+24,4,4,24,C4-G4,AA,A' = !A & !B,B' = 1,01,01,sync,A+B,1
+24,4,4,24,C4-G4,AA,A' = !A & !B,B' = 1,10,01,sync,A+B,0
+24,4,4,24,C4-G4,AA,A' = !A & !B,B' = 1,11,01,sync,A+B,0
+25,4,4,25,C4-G4,AO,A' = !A & !B,B' = 0,00,10,sync,A+B,0
+25,4,4,25,C4-G4,AO,A' = !A & !B,B' = 0,01,00,sync,A+B,0
+25,4,4,25,C4-G4,AO,A' = !A & !B,B' = 0,10,00,sync,A+B,0
+25,4,4,25,C4-G4,AO,A' = !A & !B,B' = 0,11,00,sync,A+B,0
+26,4,4,26,C4-G4,OA,A' = !A | !B,B' = 1,00,11,sync,A+B,0
+26,4,4,26,C4-G4,OA,A' = !A | !B,B' = 1,01,11,sync,A+B,0
+26,4,4,26,C4-G4,OA,A' = !A | !B,B' = 1,10,11,sync,A+B,0
+26,4,4,26,C4-G4,OA,A' = !A | !B,B' = 1,11,01,sync,A+B,0
+27,4,4,27,C4-G4,OO,A' = !A | !B,B' = 0,00,10,sync,A+B,0
+27,4,4,27,C4-G4,OO,A' = !A | !B,B' = 0,01,10,sync,A+B,0
+27,4,4,27,C4-G4,OO,A' = !A | !B,B' = 0,10,10,sync,A+B,1
+27,4,4,27,C4-G4,OO,A' = !A | !B,B' = 0,11,00,sync,A+B,0
+28,5,1,28,C5-G1,AA,A' = A & B,B' = A,00,00,sync,A+B,1
+28,5,1,28,C5-G1,AA,A' = A & B,B' = A,01,00,sync,A+B,0
+28,5,1,28,C5-G1,AA,A' = A & B,B' = A,10,01,sync,A+B,0
+28,5,1,28,C5-G1,AA,A' = A & B,B' = A,11,11,sync,A+B,1
+29,5,1,29,C5-G1,OA,A' = A | B,B' = A,00,00,sync,A+B,1
+29,5,1,29,C5-G1,OA,A' = A | B,B' = A,01,10,sync,A+B,0
+29,5,1,29,C5-G1,OA,A' = A | B,B' = A,10,11,sync,A+B,0
+29,5,1,29,C5-G1,OA,A' = A | B,B' = A,11,11,sync,A+B,1
+30,5,2,30,C5-G2,AA,A' = A & !B,B' = A,00,00,sync,A+B,1
+30,5,2,30,C5-G2,AA,A' = A & !B,B' = A,01,00,sync,A+B,0
+30,5,2,30,C5-G2,AA,A' = A & !B,B' = A,10,11,sync,A+B,0
+30,5,2,30,C5-G2,AA,A' = A & !B,B' = A,11,01,sync,A+B,0
+31,5,2,31,C5-G2,OA,A' = A | !B,B' = A,00,10,sync,A+B,0
+31,5,2,31,C5-G2,OA,A' = A | !B,B' = A,01,00,sync,A+B,0
+31,5,2,31,C5-G2,OA,A' = A | !B,B' = A,10,11,sync,A+B,0
+31,5,2,31,C5-G2,OA,A' = A | !B,B' = A,11,11,sync,A+B,1
+32,5,3,32,C5-G3,AA,A' = A & B,B' = !A,00,01,sync,A+B,0
+32,5,3,32,C5-G3,AA,A' = A & B,B' = !A,01,01,sync,A+B,1
+32,5,3,32,C5-G3,AA,A' = A & B,B' = !A,10,00,sync,A+B,0
+32,5,3,32,C5-G3,AA,A' = A & B,B' = !A,11,10,sync,A+B,0
+33,5,3,33,C5-G3,OA,A' = A | B,B' = !A,00,01,sync,A+B,0
+33,5,3,33,C5-G3,OA,A' = A | B,B' = !A,01,11,sync,A+B,0
+33,5,3,33,C5-G3,OA,A' = A | B,B' = !A,10,10,sync,A+B,1
+33,5,3,33,C5-G3,OA,A' = A | B,B' = !A,11,10,sync,A+B,0
+34,5,4,34,C5-G4,AA,A' = A & !B,B' = !A,00,01,sync,A+B,0
+34,5,4,34,C5-G4,AA,A' = A & !B,B' = !A,01,01,sync,A+B,1
+34,5,4,34,C5-G4,AA,A' = A & !B,B' = !A,10,10,sync,A+B,1
+34,5,4,34,C5-G4,AA,A' = A & !B,B' = !A,11,00,sync,A+B,0
+35,5,4,35,C5-G4,OA,A' = A | !B,B' = !A,00,11,sync,A+B,0
+35,5,4,35,C5-G4,OA,A' = A | !B,B' = !A,01,01,sync,A+B,1
+35,5,4,35,C5-G4,OA,A' = A | !B,B' = !A,10,10,sync,A+B,1
+35,5,4,35,C5-G4,OA,A' = A | !B,B' = !A,11,10,sync,A+B,0
+36,5,5,36,C5-G5,AA,A' = !A & B,B' = A,00,00,sync,A+B,1
+36,5,5,36,C5-G5,AA,A' = !A & B,B' = A,01,10,sync,A+B,0
+36,5,5,36,C5-G5,AA,A' = !A & B,B' = A,10,01,sync,A+B,0
+36,5,5,36,C5-G5,AA,A' = !A & B,B' = A,11,01,sync,A+B,0
+37,5,5,37,C5-G5,OA,A' = !A | B,B' = A,00,10,sync,A+B,0
+37,5,5,37,C5-G5,OA,A' = !A | B,B' = A,01,10,sync,A+B,0
+37,5,5,37,C5-G5,OA,A' = !A | B,B' = A,10,01,sync,A+B,0
+37,5,5,37,C5-G5,OA,A' = !A | B,B' = A,11,11,sync,A+B,1
+38,5,6,38,C5-G6,AA,A' = !A & !B,B' = A,00,10,sync,A+B,0
+38,5,6,38,C5-G6,AA,A' = !A & !B,B' = A,01,00,sync,A+B,0
+38,5,6,38,C5-G6,AA,A' = !A & !B,B' = A,10,01,sync,A+B,0
+38,5,6,38,C5-G6,AA,A' = !A & !B,B' = A,11,01,sync,A+B,0
+39,5,6,39,C5-G6,OA,A' = !A | !B,B' = A,00,10,sync,A+B,0
+39,5,6,39,C5-G6,OA,A' = !A | !B,B' = A,01,10,sync,A+B,0
+39,5,6,39,C5-G6,OA,A' = !A | !B,B' = A,10,11,sync,A+B,0
+39,5,6,39,C5-G6,OA,A' = !A | !B,B' = A,11,01,sync,A+B,0
+40,5,7,40,C5-G7,AA,A' = !A & B,B' = !A,00,01,sync,A+B,0
+40,5,7,40,C5-G7,AA,A' = !A & B,B' = !A,01,11,sync,A+B,0
+40,5,7,40,C5-G7,AA,A' = !A & B,B' = !A,10,00,sync,A+B,0
+40,5,7,40,C5-G7,AA,A' = !A & B,B' = !A,11,00,sync,A+B,0
+41,5,7,41,C5-G7,OA,A' = !A | B,B' = !A,00,11,sync,A+B,0
+41,5,7,41,C5-G7,OA,A' = !A | B,B' = !A,01,11,sync,A+B,0
+41,5,7,41,C5-G7,OA,A' = !A | B,B' = !A,10,00,sync,A+B,0
+41,5,7,41,C5-G7,OA,A' = !A | B,B' = !A,11,10,sync,A+B,0
+42,5,8,42,C5-G8,AA,A' = !A & !B,B' = !A,00,11,sync,A+B,0
+42,5,8,42,C5-G8,AA,A' = !A & !B,B' = !A,01,01,sync,A+B,1
+42,5,8,42,C5-G8,AA,A' = !A & !B,B' = !A,10,00,sync,A+B,0
+42,5,8,42,C5-G8,AA,A' = !A & !B,B' = !A,11,00,sync,A+B,0
+43,5,8,43,C5-G8,OA,A' = !A | !B,B' = !A,00,11,sync,A+B,0
+43,5,8,43,C5-G8,OA,A' = !A | !B,B' = !A,01,11,sync,A+B,0
+43,5,8,43,C5-G8,OA,A' = !A | !B,B' = !A,10,10,sync,A+B,1
+43,5,8,43,C5-G8,OA,A' = !A | !B,B' = !A,11,00,sync,A+B,0
+44,6,1,44,C6-G1,AA,A' = A & B,B' = B,00,00,sync,A+B,1
+44,6,1,44,C6-G1,AA,A' = A & B,B' = B,01,01,sync,A+B,1
+44,6,1,44,C6-G1,AA,A' = A & B,B' = B,10,00,sync,A+B,0
+44,6,1,44,C6-G1,AA,A' = A & B,B' = B,11,11,sync,A+B,1
+45,6,1,45,C6-G1,OA,A' = A | B,B' = B,00,00,sync,A+B,1
+45,6,1,45,C6-G1,OA,A' = A | B,B' = B,01,11,sync,A+B,0
+45,6,1,45,C6-G1,OA,A' = A | B,B' = B,10,10,sync,A+B,1
+45,6,1,45,C6-G1,OA,A' = A | B,B' = B,11,11,sync,A+B,1
+46,6,2,46,C6-G2,AA,A' = A & !B,B' = B,00,00,sync,A+B,1
+46,6,2,46,C6-G2,AA,A' = A & !B,B' = B,01,01,sync,A+B,1
+46,6,2,46,C6-G2,AA,A' = A & !B,B' = B,10,10,sync,A+B,1
+46,6,2,46,C6-G2,AA,A' = A & !B,B' = B,11,01,sync,A+B,0
+47,6,2,47,C6-G2,OA,A' = A | !B,B' = B,00,10,sync,A+B,0
+47,6,2,47,C6-G2,OA,A' = A | !B,B' = B,01,01,sync,A+B,1
+47,6,2,47,C6-G2,OA,A' = A | !B,B' = B,10,10,sync,A+B,1
+47,6,2,47,C6-G2,OA,A' = A | !B,B' = B,11,11,sync,A+B,1
+48,6,3,48,C6-G3,AA,A' = A & B,B' = !B,00,01,sync,A+B,0
+48,6,3,48,C6-G3,AA,A' = A & B,B' = !B,01,00,sync,A+B,0
+48,6,3,48,C6-G3,AA,A' = A & B,B' = !B,10,01,sync,A+B,0
+48,6,3,48,C6-G3,AA,A' = A & B,B' = !B,11,10,sync,A+B,0
+49,6,3,49,C6-G3,OA,A' = A | B,B' = !B,00,01,sync,A+B,0
+49,6,3,49,C6-G3,OA,A' = A | B,B' = !B,01,10,sync,A+B,0
+49,6,3,49,C6-G3,OA,A' = A | B,B' = !B,10,11,sync,A+B,0
+49,6,3,49,C6-G3,OA,A' = A | B,B' = !B,11,10,sync,A+B,0
+50,6,4,50,C6-G4,AA,A' = !A & !B,B' = B,00,10,sync,A+B,0
+50,6,4,50,C6-G4,AA,A' = !A & !B,B' = B,01,01,sync,A+B,1
+50,6,4,50,C6-G4,AA,A' = !A & !B,B' = B,10,00,sync,A+B,0
+50,6,4,50,C6-G4,AA,A' = !A & !B,B' = B,11,01,sync,A+B,0
+51,6,4,51,C6-G4,OA,A' = !A | !B,B' = B,00,10,sync,A+B,0
+51,6,4,51,C6-G4,OA,A' = !A | !B,B' = B,01,11,sync,A+B,0
+51,6,4,51,C6-G4,OA,A' = !A | !B,B' = B,10,10,sync,A+B,1
+51,6,4,51,C6-G4,OA,A' = !A | !B,B' = B,11,01,sync,A+B,0
+52,6,5,52,C6-G5,AA,A' = !A & B,B' = B,00,00,sync,A+B,1
+52,6,5,52,C6-G5,AA,A' = !A & B,B' = B,01,11,sync,A+B,0
+52,6,5,52,C6-G5,AA,A' = !A & B,B' = B,10,00,sync,A+B,0
+52,6,5,52,C6-G5,AA,A' = !A & B,B' = B,11,01,sync,A+B,0
+53,6,5,53,C6-G5,OA,A' = !A | B,B' = B,00,10,sync,A+B,0
+53,6,5,53,C6-G5,OA,A' = !A | B,B' = B,01,11,sync,A+B,0
+53,6,5,53,C6-G5,OA,A' = !A | B,B' = B,10,00,sync,A+B,0
+53,6,5,53,C6-G5,OA,A' = !A | B,B' = B,11,11,sync,A+B,1
+54,6,6,54,C6-G6,AA,A' = A & !B,B' = !B,00,01,sync,A+B,0
+54,6,6,54,C6-G6,AA,A' = A & !B,B' = !B,01,00,sync,A+B,0
+54,6,6,54,C6-G6,AA,A' = A & !B,B' = !B,10,11,sync,A+B,0
+54,6,6,54,C6-G6,AA,A' = A & !B,B' = !B,11,00,sync,A+B,0
+55,6,6,55,C6-G6,OA,A' = A | !B,B' = !B,00,11,sync,A+B,0
+55,6,6,55,C6-G6,OA,A' = A | !B,B' = !B,01,00,sync,A+B,0
+55,6,6,55,C6-G6,OA,A' = A | !B,B' = !B,10,11,sync,A+B,0
+55,6,6,55,C6-G6,OA,A' = A | !B,B' = !B,11,10,sync,A+B,0
+56,6,7,56,C6-G7,AA,A' = !A & B,B' = !B,00,01,sync,A+B,0
+56,6,7,56,C6-G7,AA,A' = !A & B,B' = !B,01,10,sync,A+B,0
+56,6,7,56,C6-G7,AA,A' = !A & B,B' = !B,10,01,sync,A+B,0
+56,6,7,56,C6-G7,AA,A' = !A & B,B' = !B,11,00,sync,A+B,0
+57,6,7,57,C6-G7,OA,A' = !A | B,B' = !B,00,11,sync,A+B,0
+57,6,7,57,C6-G7,OA,A' = !A | B,B' = !B,01,10,sync,A+B,0
+57,6,7,57,C6-G7,OA,A' = !A | B,B' = !B,10,01,sync,A+B,0
+57,6,7,57,C6-G7,OA,A' = !A | B,B' = !B,11,10,sync,A+B,0
+58,6,8,58,C6-G8,AA,A' = !A & !B,B' = !B,00,11,sync,A+B,0
+58,6,8,58,C6-G8,AA,A' = !A & !B,B' = !B,01,00,sync,A+B,0
+58,6,8,58,C6-G8,AA,A' = !A & !B,B' = !B,10,01,sync,A+B,0
+58,6,8,58,C6-G8,AA,A' = !A & !B,B' = !B,11,00,sync,A+B,0
+59,6,8,59,C6-G8,OA,A' = !A | !B,B' = !B,00,11,sync,A+B,0
+59,6,8,59,C6-G8,OA,A' = !A | !B,B' = !B,01,10,sync,A+B,0
+59,6,8,59,C6-G8,OA,A' = !A | !B,B' = !B,10,11,sync,A+B,0
+59,6,8,59,C6-G8,OA,A' = !A | !B,B' = !B,11,00,sync,A+B,0
+60,7,1,60,C7-G1,AA,A' = A & B,B' = B & A,00,00,sync,A+B,1
+60,7,1,60,C7-G1,AA,A' = A & B,B' = B & A,01,00,sync,A+B,0
+60,7,1,60,C7-G1,AA,A' = A & B,B' = B & A,10,00,sync,A+B,0
+60,7,1,60,C7-G1,AA,A' = A & B,B' = B & A,11,11,sync,A+B,1
+61,7,1,61,C7-G1,OA,A' = A | B,B' = B & A,00,00,sync,A+B,1
+61,7,1,61,C7-G1,OA,A' = A | B,B' = B & A,01,10,sync,A+B,0
+61,7,1,61,C7-G1,OA,A' = A | B,B' = B & A,10,10,sync,A+B,1
+61,7,1,61,C7-G1,OA,A' = A | B,B' = B & A,11,11,sync,A+B,1
+62,7,1,62,C7-G1,OO,A' = A | B,B' = B | A,00,00,sync,A+B,1
+62,7,1,62,C7-G1,OO,A' = A | B,B' = B | A,01,11,sync,A+B,0
+62,7,1,62,C7-G1,OO,A' = A | B,B' = B | A,10,11,sync,A+B,0
+62,7,1,62,C7-G1,OO,A' = A | B,B' = B | A,11,11,sync,A+B,1
+63,7,2,63,C7-G2,AA,A' = A & !B,B' = B & A,00,00,sync,A+B,1
+63,7,2,63,C7-G2,AA,A' = A & !B,B' = B & A,01,00,sync,A+B,0
+63,7,2,63,C7-G2,AA,A' = A & !B,B' = B & A,10,10,sync,A+B,1
+63,7,2,63,C7-G2,AA,A' = A & !B,B' = B & A,11,01,sync,A+B,0
+64,7,2,64,C7-G2,OA,A' = A | !B,B' = B & A,00,10,sync,A+B,0
+64,7,2,64,C7-G2,OA,A' = A | !B,B' = B & A,01,00,sync,A+B,0
+64,7,2,64,C7-G2,OA,A' = A | !B,B' = B & A,10,10,sync,A+B,1
+64,7,2,64,C7-G2,OA,A' = A | !B,B' = B & A,11,11,sync,A+B,1
+65,7,2,65,C7-G2,OO,A' = A | !B,B' = B | A,00,10,sync,A+B,0
+65,7,2,65,C7-G2,OO,A' = A | !B,B' = B | A,01,01,sync,A+B,1
+65,7,2,65,C7-G2,OO,A' = A | !B,B' = B | A,10,11,sync,A+B,0
+65,7,2,65,C7-G2,OO,A' = A | !B,B' = B | A,11,11,sync,A+B,1
+66,7,3,66,C7-G3,AA,A' = A & !B,B' = B & !A,00,00,sync,A+B,1
+66,7,3,66,C7-G3,AA,A' = A & !B,B' = B & !A,01,01,sync,A+B,1
+66,7,3,66,C7-G3,AA,A' = A & !B,B' = B & !A,10,10,sync,A+B,1
+66,7,3,66,C7-G3,AA,A' = A & !B,B' = B & !A,11,00,sync,A+B,0
+67,7,3,67,C7-G3,OA,A' = A | !B,B' = B & !A,00,10,sync,A+B,0
+67,7,3,67,C7-G3,OA,A' = A | !B,B' = B & !A,01,01,sync,A+B,1
+67,7,3,67,C7-G3,OA,A' = A | !B,B' = B & !A,10,10,sync,A+B,1
+67,7,3,67,C7-G3,OA,A' = A | !B,B' = B & !A,11,10,sync,A+B,0
+68,7,3,68,C7-G3,OO,A' = A | !B,B' = B | !A,00,11,sync,A+B,0
+68,7,3,68,C7-G3,OO,A' = A | !B,B' = B | !A,01,01,sync,A+B,1
+68,7,3,68,C7-G3,OO,A' = A | !B,B' = B | !A,10,10,sync,A+B,1
+68,7,3,68,C7-G3,OO,A' = A | !B,B' = B | !A,11,11,sync,A+B,1
+69,7,4,69,C7-G4,AA,A' = A & !B,B' = !B & A,00,00,sync,A+B,1
+69,7,4,69,C7-G4,AA,A' = A & !B,B' = !B & A,01,00,sync,A+B,0
+69,7,4,69,C7-G4,AA,A' = A & !B,B' = !B & A,10,11,sync,A+B,0
+69,7,4,69,C7-G4,AA,A' = A & !B,B' = !B & A,11,00,sync,A+B,0
+70,7,4,70,C7-G4,OA,A' = A | !B,B' = !B & A,00,10,sync,A+B,0
+70,7,4,70,C7-G4,OA,A' = A | !B,B' = !B & A,01,00,sync,A+B,0
+70,7,4,70,C7-G4,OA,A' = A | !B,B' = !B & A,10,11,sync,A+B,0
+70,7,4,70,C7-G4,OA,A' = A | !B,B' = !B & A,11,10,sync,A+B,0
+71,7,4,71,C7-G4,OO,A' = A | !B,B' = !B | A,00,11,sync,A+B,0
+71,7,4,71,C7-G4,OO,A' = A | !B,B' = !B | A,01,00,sync,A+B,0
+71,7,4,71,C7-G4,OO,A' = A | !B,B' = !B | A,10,11,sync,A+B,0
+71,7,4,71,C7-G4,OO,A' = A | !B,B' = !B | A,11,11,sync,A+B,1
+72,7,5,72,C7-G5,AA,A' = A & B,B' = !B & !A,00,01,sync,A+B,0
+72,7,5,72,C7-G5,AA,A' = A & B,B' = !B & !A,01,00,sync,A+B,0
+72,7,5,72,C7-G5,AA,A' = A & B,B' = !B & !A,10,00,sync,A+B,0
+72,7,5,72,C7-G5,AA,A' = A & B,B' = !B & !A,11,10,sync,A+B,0
+73,7,5,73,C7-G5,OA,A' = A | B,B' = !B & !A,00,01,sync,A+B,0
+73,7,5,73,C7-G5,OA,A' = A | B,B' = !B & !A,01,10,sync,A+B,0
+73,7,5,73,C7-G5,OA,A' = A | B,B' = !B & !A,10,10,sync,A+B,1
+73,7,5,73,C7-G5,OA,A' = A | B,B' = !B & !A,11,10,sync,A+B,0
+74,7,5,74,C7-G5,OO,A' = A | B,B' = !B | !A,00,01,sync,A+B,0
+74,7,5,74,C7-G5,OO,A' = A | B,B' = !B | !A,01,11,sync,A+B,0
+74,7,5,74,C7-G5,OO,A' = A | B,B' = !B | !A,10,11,sync,A+B,0
+74,7,5,74,C7-G5,OO,A' = A | B,B' = !B | !A,11,10,sync,A+B,0
+75,7,6,75,C7-G6,AA,A' = A & !B,B' = !B & !A,00,01,sync,A+B,0
+75,7,6,75,C7-G6,AA,A' = A & !B,B' = !B & !A,01,00,sync,A+B,0
+75,7,6,75,C7-G6,AA,A' = A & !B,B' = !B & !A,10,10,sync,A+B,1
+75,7,6,75,C7-G6,AA,A' = A & !B,B' = !B & !A,11,00,sync,A+B,0
+76,7,6,76,C7-G6,OA,A' = A | !B,B' = !B & !A,00,11,sync,A+B,0
+76,7,6,76,C7-G6,OA,A' = A | !B,B' = !B & !A,01,00,sync,A+B,0
+76,7,6,76,C7-G6,OA,A' = A | !B,B' = !B & !A,10,10,sync,A+B,1
+76,7,6,76,C7-G6,OA,A' = A | !B,B' = !B & !A,11,10,sync,A+B,0
+77,7,6,77,C7-G6,OO,A' = A | !B,B' = !B | !A,00,11,sync,A+B,0
+77,7,6,77,C7-G6,OO,A' = A | !B,B' = !B | !A,01,01,sync,A+B,1
+77,7,6,77,C7-G6,OO,A' = A | !B,B' = !B | !A,10,11,sync,A+B,0
+77,7,6,77,C7-G6,OO,A' = A | !B,B' = !B | !A,11,10,sync,A+B,0
+78,7,7,78,C7-G7,AA,A' = !A & B,B' = B & A,00,00,sync,A+B,1
+78,7,7,78,C7-G7,AA,A' = !A & B,B' = B & A,01,10,sync,A+B,0
+78,7,7,78,C7-G7,AA,A' = !A & B,B' = B & A,10,00,sync,A+B,0
+78,7,7,78,C7-G7,AA,A' = !A & B,B' = B & A,11,01,sync,A+B,0
+79,7,7,79,C7-G7,OA,A' = !A | B,B' = B & A,00,10,sync,A+B,0
+79,7,7,79,C7-G7,OA,A' = !A | B,B' = B & A,01,10,sync,A+B,0
+79,7,7,79,C7-G7,OA,A' = !A | B,B' = B & A,10,00,sync,A+B,0
+79,7,7,79,C7-G7,OA,A' = !A | B,B' = B & A,11,11,sync,A+B,1
+80,7,7,80,C7-G7,OO,A' = !A | B,B' = B | A,00,10,sync,A+B,0
+80,7,7,80,C7-G7,OO,A' = !A | B,B' = B | A,01,11,sync,A+B,0
+80,7,7,80,C7-G7,OO,A' = !A | B,B' = B | A,10,01,sync,A+B,0
+80,7,7,80,C7-G7,OO,A' = !A | B,B' = B | A,11,11,sync,A+B,1
+81,7,8,81,C7-G8,AA,A' = !A & B,B' = !B & A,00,00,sync,A+B,1
+81,7,8,81,C7-G8,AA,A' = !A & B,B' = !B & A,01,10,sync,A+B,0
+81,7,8,81,C7-G8,AA,A' = !A & B,B' = !B & A,10,01,sync,A+B,0
+81,7,8,81,C7-G8,AA,A' = !A & B,B' = !B & A,11,00,sync,A+B,0
+82,7,8,82,C7-G8,OA,A' = !A | B,B' = !B & A,00,10,sync,A+B,0
+82,7,8,82,C7-G8,OA,A' = !A | B,B' = !B & A,01,10,sync,A+B,0
+82,7,8,82,C7-G8,OA,A' = !A | B,B' = !B & A,10,01,sync,A+B,0
+82,7,8,82,C7-G8,OA,A' = !A | B,B' = !B & A,11,10,sync,A+B,0
+83,7,8,83,C7-G8,OO,A' = !A | B,B' = !B | A,00,11,sync,A+B,0
+83,7,8,83,C7-G8,OO,A' = !A | B,B' = !B | A,01,10,sync,A+B,0
+83,7,8,83,C7-G8,OO,A' = !A | B,B' = !B | A,10,01,sync,A+B,0
+83,7,8,83,C7-G8,OO,A' = !A | B,B' = !B | A,11,11,sync,A+B,1
+84,7,9,84,C7-G9,AA,A' = !A & !B,B' = !B & A,00,10,sync,A+B,0
+84,7,9,84,C7-G9,AA,A' = !A & !B,B' = !B & A,01,00,sync,A+B,0
+84,7,9,84,C7-G9,AA,A' = !A & !B,B' = !B & A,10,01,sync,A+B,0
+84,7,9,84,C7-G9,AA,A' = !A & !B,B' = !B & A,11,00,sync,A+B,0
+85,7,9,85,C7-G9,OA,A' = !A | !B,B' = !B & A,00,10,sync,A+B,0
+85,7,9,85,C7-G9,OA,A' = !A | !B,B' = !B & A,01,10,sync,A+B,0
+85,7,9,85,C7-G9,OA,A' = !A | !B,B' = !B & A,10,11,sync,A+B,0
+85,7,9,85,C7-G9,OA,A' = !A | !B,B' = !B & A,11,00,sync,A+B,0
+86,7,9,86,C7-G9,OO,A' = !A | !B,B' = !B | A,00,11,sync,A+B,0
+86,7,9,86,C7-G9,OO,A' = !A | !B,B' = !B | A,01,10,sync,A+B,0
+86,7,9,86,C7-G9,OO,A' = !A | !B,B' = !B | A,10,11,sync,A+B,0
+86,7,9,86,C7-G9,OO,A' = !A | !B,B' = !B | A,11,01,sync,A+B,0
+87,7,10,87,C7-G10,AA,A' = !A & !B,B' = !B & !A,00,11,sync,A+B,0
+87,7,10,87,C7-G10,AA,A' = !A & !B,B' = !B & !A,01,00,sync,A+B,0
+87,7,10,87,C7-G10,AA,A' = !A & !B,B' = !B & !A,10,00,sync,A+B,0
+87,7,10,87,C7-G10,AA,A' = !A & !B,B' = !B & !A,11,00,sync,A+B,0
+88,7,10,88,C7-G10,OA,A' = !A | !B,B' = !B & !A,00,11,sync,A+B,0
+88,7,10,88,C7-G10,OA,A' = !A | !B,B' = !B & !A,01,10,sync,A+B,0
+88,7,10,88,C7-G10,OA,A' = !A | !B,B' = !B & !A,10,10,sync,A+B,1
+88,7,10,88,C7-G10,OA,A' = !A | !B,B' = !B & !A,11,00,sync,A+B,0
+89,7,10,89,C7-G10,OO,A' = !A | !B,B' = !B | !A,00,11,sync,A+B,0
+89,7,10,89,C7-G10,OO,A' = !A | !B,B' = !B | !A,01,11,sync,A+B,0
+89,7,10,89,C7-G10,OO,A' = !A | !B,B' = !B | !A,10,11,sync,A+B,0
+89,7,10,89,C7-G10,OO,A' = !A | !B,B' = !B | !A,11,00,sync,A+B,0
+90,7,2,90,C7-G2,AO,A' = A & !B,B' = B | A,00,00,sync,A+B,1
+90,7,2,90,C7-G2,AO,A' = A & !B,B' = B | A,01,01,sync,A+B,1
+90,7,2,90,C7-G2,AO,A' = A & !B,B' = B | A,10,11,sync,A+B,0
+90,7,2,90,C7-G2,AO,A' = A & !B,B' = B | A,11,01,sync,A+B,0
+91,7,4,91,C7-G4,AO,A' = A & !B,B' = !B | A,00,01,sync,A+B,0
+91,7,4,91,C7-G4,AO,A' = A & !B,B' = !B | A,01,00,sync,A+B,0
+91,7,4,91,C7-G4,AO,A' = A & !B,B' = !B | A,10,11,sync,A+B,0
+91,7,4,91,C7-G4,AO,A' = A & !B,B' = !B | A,11,01,sync,A+B,0
+92,7,5,92,C7-G5,AO,A' = A & B,B' = !B | !A,00,01,sync,A+B,0
+92,7,5,92,C7-G5,AO,A' = A & B,B' = !B | !A,01,01,sync,A+B,1
+92,7,5,92,C7-G5,AO,A' = A & B,B' = !B | !A,10,01,sync,A+B,0
+92,7,5,92,C7-G5,AO,A' = A & B,B' = !B | !A,11,10,sync,A+B,0
+93,7,6,93,C7-G6,AO,A' = A & !B,B' = !B | !A,00,01,sync,A+B,0
+93,7,6,93,C7-G6,AO,A' = A & !B,B' = !B | !A,01,01,sync,A+B,1
+93,7,6,93,C7-G6,AO,A' = A & !B,B' = !B | !A,10,11,sync,A+B,0
+93,7,6,93,C7-G6,AO,A' = A & !B,B' = !B | !A,11,00,sync,A+B,0
+94,7,7,94,C7-G7,AO,A' = !A & B,B' = B | A,00,00,sync,A+B,1
+94,7,7,94,C7-G7,AO,A' = !A & B,B' = B | A,01,11,sync,A+B,0
+94,7,7,94,C7-G7,AO,A' = !A & B,B' = B | A,10,01,sync,A+B,0
+94,7,7,94,C7-G7,AO,A' = !A & B,B' = B | A,11,01,sync,A+B,0
+95,7,9,95,C7-G9,AO,A' = !A & !B,B' = !B | A,00,11,sync,A+B,0
+95,7,9,95,C7-G9,AO,A' = !A & !B,B' = !B | A,01,00,sync,A+B,0
+95,7,9,95,C7-G9,AO,A' = !A & !B,B' = !B | A,10,01,sync,A+B,0
+95,7,9,95,C7-G9,AO,A' = !A & !B,B' = !B | A,11,01,sync,A+B,0
