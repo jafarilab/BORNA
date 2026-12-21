@@ -80,6 +80,10 @@ const CLASS_RULE_SETS = {
   5: ["AA", "OA"],
   // Class 6 is displayed in the B-to-A orientation, so the two-input rule is A.
   6: ["AA", "OA"],
+  // Class 7: AND-OR equals OR-AND after exchanging A and B only on the four
+  // graphs that are symmetric under that exchange. On the six asymmetric
+  // graphs AND-OR is a different network; those are numbered N90-N95 (see
+  // buildNetworks).
   7: ["AA", "OA", "OO"],
 };
 const LOGIC_TYPES = {
@@ -117,31 +121,81 @@ function buildGraphs() {
   return graphs;
 }
 
+// A signed graph is symmetric when exchanging A and B leaves it unchanged:
+// equal self-loop signs and equal cross-edge signs.
+function edgeSign(graph, key) {
+  if (graph.pos.includes(key)) return 1;
+  if (graph.neg.includes(key)) return -1;
+  return 0;
+}
+
+function isSwapSymmetric(graph) {
+  return edgeSign(graph, "AA") === edgeSign(graph, "BB") && edgeSign(graph, "AB") === edgeSign(graph, "BA");
+}
+
 function buildNetworks() {
   const networks = [];
-  buildGraphs().forEach((graph) => {
-    CLASS_RULE_SETS[graph.classId].forEach((code) => {
-      const gates = LOGIC_TYPES[code];
-      const net = {
-        id: networks.length + 1,
-        graph,
-        logicCode: code,
-        gateA: gates[0],
-        gateB: gates[1],
-      };
-      const tableA = tableFromPresetRule(net, "A");
-      const tableB = tableFromPresetRule(net, "B");
-      net.tableA = tableA;
-      net.tableB = tableB;
-      net.ruleA = `A' = ${ruleRhsText(graph, "A", net.gateA)}`;
-      net.ruleB = `B' = ${ruleRhsText(graph, "B", net.gateB)}`;
-      networks.push(net);
-    });
+  const addNetwork = (graph, code) => {
+    const gates = LOGIC_TYPES[code];
+    const net = {
+      id: networks.length + 1,
+      graph,
+      logicCode: code,
+      gateA: gates[0],
+      gateB: gates[1],
+    };
+    net.tableA = tableFromPresetRule(net, "A");
+    net.tableB = tableFromPresetRule(net, "B");
+    net.ruleA = `A' = ${ruleRhsText(graph, "A", net.gateA)}`;
+    net.ruleB = `B' = ${ruleRhsText(graph, "B", net.gateB)}`;
+    networks.push(net);
+  };
+  const graphs = buildGraphs();
+  graphs.forEach((graph) => {
+    CLASS_RULE_SETS[graph.classId].forEach((code) => addNetwork(graph, code));
   });
+  // The six AND-OR networks on the asymmetric Class 7 graphs (N90-N95).
+  graphs
+    .filter((graph) => graph.classId === 7 && !isSwapSymmetric(graph))
+    .forEach((graph) => addNetwork(graph, "AO"));
   return networks;
 }
 
 const NETWORKS = buildNetworks();
+
+function cloneGraph(graph) {
+  return {
+    ...graph,
+    pos: [...graph.pos],
+    neg: [...graph.neg],
+    mixed: graph.mixed ? [...graph.mixed] : [],
+  };
+}
+
+function tablePairKey(tableA, tableB) {
+  return `${tableA.join("")}|${tableB.join("")}`;
+}
+
+const PRESET_BY_RULE_TABLE = new Map();
+NETWORKS.forEach((net) => {
+  const key = tablePairKey(net.tableA, net.tableB);
+  if (!PRESET_BY_RULE_TABLE.has(key)) PRESET_BY_RULE_TABLE.set(key, net);
+});
+
+// Node names carry no meaning, so a custom rule pair is also matched to a
+// preset after exchanging A and B. Exchanging the nodes exchanges the states
+// 01 and 10 and the two rules.
+function swapStates(table) {
+  return [table[0], table[2], table[1], table[3]];
+}
+
+function findPreset(tableA, tableB) {
+  const direct = PRESET_BY_RULE_TABLE.get(tablePairKey(tableA, tableB));
+  if (direct) return { preset: direct, renamed: false };
+  const swapped = PRESET_BY_RULE_TABLE.get(tablePairKey(swapStates(tableB), swapStates(tableA)));
+  if (swapped) return { preset: swapped, renamed: true };
+  return null;
+}
 
 function hasEdge(graph, src, dst, kind) {
   return graph[kind].includes(`${src}${dst}`);
@@ -303,7 +357,7 @@ function inferInfluence(table, variable) {
 }
 
 function graphFromTables(tableA, tableB) {
-  const graph = { id: 0, classId: "-", graphInClass: "-", desc: "custom inferred graph", pos: [], neg: [], mixed: [] };
+  const graph = { id: 0, classId: "-", graphInClass: "-", desc: `custom truth-table influence graph (one of 256 rule pairs, not one of the ${NETWORKS.length} presets)`, pos: [], neg: [], mixed: [] };
   [["A", tableA], ["B", tableB]].forEach(([target, table]) => {
     ["A", "B"].forEach((src) => {
       const influence = inferInfluence(table, src);
@@ -316,17 +370,38 @@ function graphFromTables(tableA, tableB) {
   return graph;
 }
 
+function influenceSymbol(type) {
+  if (type === "pos") return "+";
+  if (type === "neg") return "-";
+  return "±";
+}
+
 function currentModel() {
   if (currentMode === "preset") {
     return NETWORKS[Number($("networkSelect").value) - 1];
   }
   const optA = FUNCTION_OPTIONS[Number($("ruleASelect").value)];
   const optB = FUNCTION_OPTIONS[Number($("ruleBSelect").value)];
-  const graph = graphFromTables(optA.table, optB.table);
+  const match = findPreset(optA.table, optB.table);
+  const matchedPreset = match ? match.preset : undefined;
+  let graph;
+  if (match && !match.renamed) {
+    graph = {
+      ...cloneGraph(matchedPreset.graph),
+      desc: `matches N${matchedPreset.id} | C${matchedPreset.graph.classId}-G${matchedPreset.graph.graphInClass}, ${matchedPreset.graph.desc}, ${matchedPreset.logicCode}`,
+    };
+  } else {
+    // Draw the graph as entered; when it is a preset with A and B exchanged, say so.
+    graph = graphFromTables(optA.table, optB.table);
+    if (match) {
+      graph.desc = `same network as N${matchedPreset.id} with A and B exchanged | C${matchedPreset.graph.classId}-G${matchedPreset.graph.graphInClass}, ${matchedPreset.logicCode}`;
+    }
+  }
   return {
     id: "custom",
     graph,
     logicCode: "custom",
+    matchedPreset,
     tableA: optA.table,
     tableB: optB.table,
     ruleA: `A' = ${optA.expr}`,
@@ -387,6 +462,7 @@ function drawNetwork(model) {
       });
       svg.appendChild(path);
       if (edge.type === "neg") drawInhibitionBar(svg, x + 40, y + up * 10, 1, 0);
+      addNetworkEdgeLabel(svg, x, y + up * 92, influenceSymbol(edge.type), edge.type);
       return;
     }
 
@@ -394,6 +470,7 @@ function drawNetwork(model) {
     const [x2, y2] = pos[dst];
     const reverse = edges.some((e) => e.key === `${dst}${src}`);
     const lift = reverse ? (src === "A" ? -56 : 56) : 0;
+    const labelLift = reverse ? lift : -22;
     const path = svgEl("path", {
       d: `M ${x1 + (src === "A" ? 46 : -46)} ${y1} C ${(x1 + x2) / 2} ${y1 + lift}, ${(x1 + x2) / 2} ${y2 + lift}, ${x2 + (dst === "A" ? 46 : -46)} ${y2}`,
       class: `edge ${cls}`,
@@ -404,6 +481,7 @@ function drawNetwork(model) {
       const direction = dst === "B" ? 1 : -1;
       drawInhibitionBar(svg, x2 + (dst === "A" ? 50 : -50), y2, direction, 0);
     }
+    addNetworkEdgeLabel(svg, (x1 + x2) / 2, y1 + labelLift, influenceSymbol(edge.type), edge.type);
   });
 
   ["A", "B"].forEach((node) => {
@@ -413,6 +491,17 @@ function drawNetwork(model) {
     label.textContent = node;
     svg.appendChild(label);
   });
+}
+
+function addNetworkEdgeLabel(svg, x, y, text, type) {
+  const label = svgEl("text", {
+    x,
+    y,
+    class: `net-edge-sign net-edge-${type}`,
+    "text-anchor": "middle",
+  });
+  label.textContent = text;
+  svg.appendChild(label);
 }
 
 function drawInhibitionBar(svg, x, y, dx, dy) {
@@ -543,6 +632,9 @@ function updateMeta(model) {
   $("ruleAText").textContent = model.ruleA;
   $("ruleBText").textContent = model.ruleB;
   $("attractorText").textContent = traps.map((comp) => `{${comp.join(", ")}}`).join("; ") || "None";
+  $("signLegend").textContent = model.graph.mixed && model.graph.mixed.length
+    ? "+ activation, - inhibition, purple mixed influence"
+    : "+ activation, - inhibition";
 }
 
 function render() {

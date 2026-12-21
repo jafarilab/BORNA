@@ -1,0 +1,28 @@
+Summary for the 95-network catalogue
+Networks: 95
+Sync numeric features computed: 22; retained: 20
+Async numeric features computed: 41; retained: 38
+
+Table 2:
+  Cluster  Single fixed point  Multiple fixed points  Cyclic only  Mixed (fixed point + cycle)  Total
+Cluster_1                   0                     15            0                            8     23
+Cluster_2                  24                      0            4                            0     28
+Cluster_3                   0                      0           26                            0     26
+Cluster_4                   0                      9            0                            9     18
+    Total                  24                     24           30                           17     95
+
+Table 3:
+  Cluster  Single fixed point  Multiple fixed points  Cyclic only  Mixed (fixed point + cycle)  Total
+Cluster_1                   0                     26            0                            0     26
+Cluster_2                   0                      0           15                            8     23
+Cluster_3                  31                      0            0                            0     31
+Cluster_4                   0                      0           15                            0     15
+    Total                  31                     26           30                            8     95
+
+Silhouette (sync):  K=2: 0.363, K=3: 0.381, K=4: 0.442, K=5: 0.482, K=6: 0.506, K=7: 0.507, K=8: 0.526
+Silhouette (async): K=2: 0.420, K=3: 0.439, K=4: 0.479, K=5: 0.511, K=6: 0.562, K=7: 0.571, K=8: 0.576
+
+Sync attractor types: {'Cyclic only': 30, 'Single fixed point': 24, 'Multiple fixed points': 24, 'Mixed (fixed point + cycle)': 17}
+Async attractor types: {'Single fixed point': 31, 'Cyclic only': 30, 'Multiple fixed points': 26, 'Mixed (fixed point + cycle)': 8}
+Sync removed (constant): ['Attractor Coverage', 'Avg Pre-image Count']
+Async removed (constant): ['Number of Nodes', 'Max Out-Degree', 'Backward Boolean Equivalence']

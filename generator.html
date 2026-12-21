@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNA | Figures and Tables</title>
+  <link rel="icon" href="logo-transparent.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=generator">
+</head>
+<body>
+  <main class="app-shell generator-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="logo-transparent.png" alt="BORNA logo">
+        <div class="brand-copy">
+          <h1 class="sr-only">BORNA figures and tables</h1>
+          <p class="brand-title">Figures and Tables</p>
+          <p class="brand-subtitle">Clustering figures and cluster-by-attractor-type tables for the 95-network catalogue</p>
+        </div>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Pages">
+        <a class="seg link-seg" href="index.html">STG explorer</a>
+        <a class="seg link-seg active" href="generator.html">Figures & tables</a>
+      </div>
+    </header>
+
+    <section class="generator-summary">
+      <div>
+        <span class="eyebrow">Source</span>
+        <strong>95-network catalogue</strong>
+        <p>All 95 Boolean-network realizations on the 39 signed two-node graphs. Rules, truth tables, attractor counts, and clustering are generated from this catalogue.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Validation</span>
+        <strong>95 / 95 networks checked</strong>
+        <p>Attractor types computed by the app and by the analysis script agree for all 95 networks. Asynchronous STGs keep self-loops.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Features</span>
+        <strong>20 sync, 38 async</strong>
+        <p>Nonconstant numerical STG features only; metadata IDs and class labels are excluded from clustering.</p>
+      </div>
+    </section>
+
+    <section class="download-band" aria-label="Generator downloads">
+      <a href="generator_outputs/generation_summary_95.txt" download>Summary</a>
+      <a href="generator_outputs/table2_sync_cluster_attractor_types_95.csv" download>Table 2 CSV</a>
+      <a href="generator_outputs/table3_async_cluster_attractor_types_95.csv" download>Table 3 CSV</a>
+      <a href="generator_outputs/silhouette_K2_to_K8_95.csv" download>Silhouette CSV</a>
+      <a href="generator_outputs/sync_features_95.csv" download>Sync features CSV</a>
+      <a href="generator_outputs/async_features_95.csv" download>Async features CSV</a>
+      <a href="generator_outputs/sync_cluster_assignments_95.csv" download>Sync clusters CSV</a>
+      <a href="generator_outputs/async_cluster_assignments_95.csv" download>Async clusters CSV</a>
+    </section>
+
+    <section class="figure-grid">
+      <article class="panel figure-panel">
+        <div class="panel-head">
+          <h2>Figure 4</h2>
+          <span>Synchronous PCA, t-SNE, UMAP</span>
+        </div>
+        <a href="generator_outputs/figure4_sync_pca_tsne_umap_95.png" target="_blank" rel="noopener">
+          <img src="generator_outputs/figure4_sync_pca_tsne_umap_95.png" alt="Figure 4: synchronous clustering projections for 95 networks">
+        </a>
+      </article>
+
+      <article class="panel figure-panel">
+        <div class="panel-head">
+          <h2>Figure 5</h2>
+          <span>Asynchronous PCA, t-SNE, UMAP</span>
+        </div>
+        <a href="generator_outputs/figure5_async_pca_tsne_umap_95.png" target="_blank" rel="noopener">
+          <img src="generator_outputs/figure5_async_pca_tsne_umap_95.png" alt="Figure 5: asynchronous clustering projections for 95 networks">
+        </a>
+      </article>
+    </section>
+
+    <section class="table-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Table 2</h2>
+          <span>Synchronous attractor types by cluster</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Single fixed point</th>
+                <th>Multiple fixed points</th>
+                <th>Cyclic only</th>
+                <th>Mixed (fixed point + cycle)</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cluster 1</td><td>0</td><td>15</td><td>0</td><td>8</td><td>23</td></tr>
+              <tr><td>Cluster 2</td><td>24</td><td>0</td><td>4</td><td>0</td><td>28</td></tr>
+              <tr><td>Cluster 3</td><td>0</td><td>0</td><td>26</td><td>0</td><td>26</td></tr>
+              <tr><td>Cluster 4</td><td>0</td><td>9</td><td>0</td><td>9</td><td>18</td></tr>
+              <tr class="total-row"><td>Total</td><td>24</td><td>24</td><td>30</td><td>17</td><td>95</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Table 3</h2>
+          <span>Asynchronous attractor types by cluster</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Single fixed point</th>
+                <th>Multiple fixed points</th>
+                <th>Cyclic only</th>
+                <th>Mixed (fixed point + cycle)</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cluster 1</td><td>0</td><td>26</td><td>0</td><td>0</td><td>26</td></tr>
+              <tr><td>Cluster 2</td><td>0</td><td>0</td><td>15</td><td>8</td><td>23</td></tr>
+              <tr><td>Cluster 3</td><td>31</td><td>0</td><td>0</td><td>0</td><td>31</td></tr>
+              <tr><td>Cluster 4</td><td>0</td><td>0</td><td>15</td><td>0</td><td>15</td></tr>
+              <tr class="total-row"><td>Total</td><td>31</td><td>26</td><td>30</td><td>8</td><td>95</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
+</body>
+</html>

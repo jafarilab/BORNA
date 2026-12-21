@@ -3,4 +3,4 @@ pandas
 networkx
 matplotlib
 scikit-learn
-umap-learn==0.5.6
+umap-learn==0.6.0

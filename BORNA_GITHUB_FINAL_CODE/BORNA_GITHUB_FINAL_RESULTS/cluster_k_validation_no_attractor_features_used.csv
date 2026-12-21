@@ -1,0 +1,24 @@
+scheme,feature
+sync,Garden of Eden Count
+sync,Max Pre-image Count
+sync,Avg Hamming Distance per Transition
+sync,Average Sensitivity
+sync,Derrida Coefficient
+async,Number of Edges
+async,Density
+async,Strongly Connected
+async,Number of SCCs
+async,Largest SCC Size
+async,Avg In-Degree
+async,Avg Out-Degree
+async,Max In-Degree
+async,Shannon Entropy (Out-degree)
+async,Shannon Entropy (In-degree)
+async,Transition Entropy
+async,Spectral Radius
+async,Algebraic Connectivity
+async,Diameter
+async,Average Shortest Path Length
+async,Garden of Eden Count
+async,Derrida Coefficient
+async,Average Sensitivity

@@ -38,8 +38,10 @@ No server, Python environment, package manager, or additional installation is re
 
 BORNA provides two exploration modes:
 
-* **89 presets** — the ordered 89 Boolean-network realizations analyzed in the study.
-* **Custom rules** — direct selection of Boolean rules for `A'` and `B'`.
+* **95 presets** — the 95 Boolean-network realizations analyzed in the study.
+* **Custom rules** — direct selection of Boolean rules for `A'` and `B'`. A custom pair is matched to a preset directly or after exchanging `A` and `B`, because node names carry no meaning.
+
+The **Figures & tables** page (`generator.html`) shows the clustering figures and the cluster-by-attractor-type tables for the 95-network catalogue.
 
 For each selected network/rule pair, the application displays:
 
@@ -83,11 +85,13 @@ Terminal strongly connected components (SCCs) are used to identify terminal dyna
 
 BORNA provides a **Show self-loops** option.
 
-When the option is disabled, self-loops are hidden whenever a state has at least one non-self outgoing asynchronous transition. Self-loops are retained when no non-self asynchronous transition is available, preserving fixed-point states while reducing unnecessary visual clutter.
+Self-loops are part of the asynchronous graph and are shown by default. When the option is disabled, self-loops are hidden whenever a state has at least one non-self outgoing asynchronous transition. Self-loops are retained when no non-self asynchronous transition is available, preserving fixed-point states while reducing unnecessary visual clutter. Attractors are always computed from the full graph, so the option changes the drawing only.
 
-## The 89-Network Catalogue
+## The 95-Network Catalogue
 
-The **89 presets** represent the ordered Boolean-network realizations systematically enumerated and analyzed in the accompanying study. Each realization is associated with its signed regulatory structure, Boolean update rules, and corresponding synchronous and asynchronous dynamics.
+The **95 presets** represent the Boolean-network realizations systematically enumerated and analyzed in the accompanying study: 39 connected, non-isomorphic signed two-node graphs with their sign-consistent AND/OR update rules. Each realization is associated with its signed regulatory structure, Boolean update rules, and corresponding synchronous and asynchronous dynamics.
+
+Rule assignments are counted per signed graph. On the four Class 7 graphs that are symmetric under exchanging `A` and `B`, AND–OR and OR–AND give the same network; on the six that are not (G2, G4, G5, G6, G7 and G9) they are different networks. These six AND (node `A`) / OR (node `B`) networks are numbered N90–N95.
 
 The catalogue allows users to examine how different network structures and Boolean rules give rise to distinct or shared state-transition graphs and attractor behaviors.
 
@@ -96,14 +100,22 @@ The catalogue allows users to examine how different network structures and Boole
 ```text
 .
 ├── index.html
+├── generator.html
 ├── app.js
 ├── styles.css
+├── favicon.svg
+├── logo.svg
 ├── logo-transparent.png
 ├── logo.jpeg
 ├── README.md
+├── generator_outputs/
 └── BORNA_GITHUB_FINAL_CODE/
     ├── BORNA_GITHUB_FINAL_RESULTS/
+    ├── BORNA_CANALIZATION_RESULTS/
+    ├── audit/
+    ├── visual_catalogue/
     ├── README.md
+    ├── METHODS_AND_CODE_GUIDE.md
     ├── borna_generate_final_outputs.py
     └── requirements.txt
 ```
@@ -111,6 +123,7 @@ The catalogue allows users to examine how different network structures and Boole
 ### Web Application
 
 * `index.html` — main BORNA application interface.
+* `generator.html` — figures and tables for the 95-network catalogue; its files are in `generator_outputs/`.
 * `app.js` — Boolean-network logic, STG generation, and interactive visualization.
 * `styles.css` — application styling and layout.
 * `logo-transparent.png` — BORNA logo used by the web application.
@@ -123,6 +136,8 @@ The `BORNA_GITHUB_FINAL_CODE/` directory contains the computational code and res
 * `borna_generate_final_outputs.py` — Python workflow for generating the final analysis outputs.
 * `requirements.txt` — Python package dependencies required to run the analysis code.
 * `BORNA_GITHUB_FINAL_RESULTS/` — generated results and supporting outputs from the computational analysis.
+* `audit/` — independent re-derivation of the counts reported in the manuscript.
+* `visual_catalogue/` — uniform drawings of all 95 networks and their state-transition graphs.
 * `README.md` — documentation for the analysis and reproducibility workflow.
 
 ## Reproducing the Analysis

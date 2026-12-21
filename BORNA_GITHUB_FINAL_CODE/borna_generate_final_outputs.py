@@ -6,7 +6,7 @@ without using the web app or app-exported JSON files.
 
 It performs the full final pipeline:
     1. Define the final 39 connected signed graph classes.
-    2. Generate the final 89 Boolean Network realizations in the manuscript order.
+    2. Generate the 95 Boolean Network realizations in manuscript order (N1-N95).
     3. Build synchronous and BoolNet-style asynchronous STGs.
     4. Save truth tables and transition CSVs.
     5. Extract synchronous and asynchronous STG feature matrices.
@@ -15,12 +15,12 @@ It performs the full final pipeline:
 
 Outputs:
     BORNA_GITHUB_FINAL_RESULTS/
-        borna_final_sync_truth_table_89.csv
-        borna_final_async_truth_table_89.csv
-        borna_final_sync_stg_transitions_89.csv
-        borna_final_async_stg_transitions_89.csv
-        borna_final_sync_features_89.csv
-        borna_final_async_features_89.csv
+        borna_final_sync_truth_table_95.csv
+        borna_final_async_truth_table_95.csv
+        borna_final_sync_stg_transitions_95.csv
+        borna_final_async_stg_transitions_95.csv
+        borna_final_sync_features_95.csv
+        borna_final_async_features_95.csv
         borna_final_sync_cluster_assignments.csv
         borna_final_async_cluster_assignments.csv
         borna_final_sync_scaled_features.csv
@@ -32,8 +32,8 @@ Outputs:
         borna_final_table2_sync_cluster_attractor_types.csv
         borna_final_table3_async_cluster_attractor_types.csv
         borna_final_tables_2_3_latex.tex
-        borna_final_89_network_catalogue.csv
-        borna_final_sync_async_stg_catalogue_89.pdf
+        borna_final_95_network_catalogue.csv
+        borna_final_sync_async_stg_catalogue_95.pdf
 
 Numeric metadata columns are excluded from clustering so the embeddings reflect
 STG dynamics rather than catalogue order.
@@ -77,7 +77,7 @@ from sklearn.manifold import TSNE
 try:
     import umap  # type: ignore
 except Exception as exc:  # pragma: no cover
-    raise RuntimeError("umap-learn is required. Install umap-learn==0.5.6") from exc
+    raise RuntimeError("umap-learn is required. Install umap-learn==0.6.0") from exc
 
 # Compatibility for umap-learn 0.5.6 with newer scikit-learn releases where
 # check_array(force_all_finite=...) was renamed to check_array(ensure_all_finite=...).
@@ -232,33 +232,46 @@ def build_rule_expression(edges: dict[str, int], node: str, op: str) -> str:
     return (" & " if op == "AND" else " | ").join(terms)
 
 
+def is_swap_symmetric(edges: dict[str, int]) -> bool:
+    """True when exchanging A and B leaves the signed graph unchanged."""
+    return edges["AA"] == edges["BB"] and edges["AB"] == edges["BA"]
+
+
 def generate_final_network_catalogue() -> list[dict[str, Any]]:
-    """Generate the final 89 Boolean Networks from the graph/rule catalogue."""
+    """Generate the catalogue of 95 Boolean Networks.
+
+    The automorphism group is determined for each signed graph, not for each
+    connectivity class: on the six Class 7 graphs that are not symmetric under
+    exchanging A and B, AND-OR is a different network from OR-AND. These six
+    networks are numbered N90-N95.
+    """
     networks = []
     network_id = 0
-    for graph in final_graph_catalogue():
-        for logic_code in CLASS_RULE_SETS[graph["class"]]:
-            network_id += 1
-            op_a, op_b = LOGIC_TYPES[logic_code]
-            expr_a = build_rule_expression(graph["edges"], "A", op_a)
-            expr_b = build_rule_expression(graph["edges"], "B", op_b)
-            networks.append(
-                {
-                    "network_id": network_id,
-                    "class": graph["class"],
-                    "graph_in_class": graph["graph_in_class"],
-                    "graph_global_id": graph["graph_global_id"],
-                    "graph_desc": graph["graph_desc"],
-                    "logic_code": logic_code,
-                    "gate_A": op_a,
-                    "gate_B": op_b,
-                    "rule_A": f"A' = {expr_a}",
-                    "rule_B": f"B' = {expr_b}",
-                    **{f"edge_{k}": v for k, v in graph["edges"].items()},
-                }
-            )
-    if len(networks) != 89:
-        raise RuntimeError(f"Expected 89 Boolean Networks, got {len(networks)}")
+    graphs = final_graph_catalogue()
+    pairs = [(graph, code) for graph in graphs for code in CLASS_RULE_SETS[graph["class"]]]
+    pairs += [(graph, "AO") for graph in graphs if graph["class"] == 7 and not is_swap_symmetric(graph["edges"])]
+    for graph, logic_code in pairs:
+        network_id += 1
+        op_a, op_b = LOGIC_TYPES[logic_code]
+        expr_a = build_rule_expression(graph["edges"], "A", op_a)
+        expr_b = build_rule_expression(graph["edges"], "B", op_b)
+        networks.append(
+            {
+                "network_id": network_id,
+                "class": graph["class"],
+                "graph_in_class": graph["graph_in_class"],
+                "graph_global_id": graph["graph_global_id"],
+                "graph_desc": graph["graph_desc"],
+                "logic_code": logic_code,
+                "gate_A": op_a,
+                "gate_B": op_b,
+                "rule_A": f"A' = {expr_a}",
+                "rule_B": f"B' = {expr_b}",
+                **{f"edge_{k}": v for k, v in graph["edges"].items()},
+            }
+        )
+    if len(networks) != 95:
+        raise RuntimeError(f"Expected 95 Boolean Networks, got {len(networks)}")
     return networks
 
 
@@ -340,13 +353,13 @@ def basin_sizes(graph: nx.DiGraph, attractors: list[set[str]]) -> list[int]:
 
 def classify_sync(fixed_count: int, cycle_count: int, attractor_count: int) -> str:
     if fixed_count > 0 and cycle_count == 0 and attractor_count == 1:
-        return "Stable Fixed-point"
+        return "Single fixed point"
     if fixed_count == 0 and cycle_count > 0:
-        return "Pure Oscillatory"
+        return "Cyclic only"
     if fixed_count > 0 and cycle_count == 0 and attractor_count > 1:
-        return "Complex Composite"
+        return "Multiple fixed points"
     if fixed_count > 0 and cycle_count > 0:
-        return "Hybrid Multimodal"
+        return "Mixed (fixed point + cycle)"
     return "Other"
 
 
@@ -354,11 +367,11 @@ def classify_async(fixed_count: int, trap_count: int, attractor_count: int) -> s
     if fixed_count == 1 and trap_count == 0 and attractor_count == 1:
         return "Single fixed point"
     if fixed_count > 1 and trap_count == 0:
-        return "Multi-attractor fixed-point"
+        return "Multiple fixed points"
     if fixed_count == 0 and trap_count > 0:
-        return "Cyclic / trap dominated"
+        return "Cyclic only"
     if fixed_count > 0 and trap_count > 0:
-        return "Mixed fixed + trap"
+        return "Mixed (fixed point + cycle)"
     return "Other"
 
 
@@ -442,20 +455,18 @@ def build_sync_transition_rows(sync_truth: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_async_transition_rows(async_truth: pd.DataFrame) -> pd.DataFrame:
-    """Full final asynchronous STG edges after self-loop removal convention.
+    """Full asynchronous STG edges, self-loops retained.
 
     The asynchronous STG is the set of all possible one-node updates from each
-    current state. Self-loops are removed when at least one non-self outgoing
-    transition exists from that same state, and retained only for fixed states
-    with no non-self asynchronous successor.
+    current state. A self-loop is kept whenever updating a node leaves the
+    state unchanged; a fixed point is a state whose only transitions are
+    self-loops.
     """
     rows: list[dict[str, Any]] = []
     for _, r in async_truth.iterrows():
         start = r["start_state"]
         candidates = [("A", r["A_update_only"]), ("B", r["B_update_only"])]
-        non_self = [(node, target) for node, target in candidates if target != start]
-        kept = non_self if non_self else candidates[:1]
-        for node, target in kept:
+        for node, target in candidates:
             rows.append(
                 {
                     "network_id": r["network_id"],
@@ -571,9 +582,7 @@ def build_async_graph(group: pd.DataFrame) -> tuple[nx.DiGraph, list[dict[str, A
         maps["A"][start] = r["A_update_only"]
         maps["B"][start] = r["B_update_only"]
         candidates = [("A", r["A_update_only"]), ("B", r["B_update_only"])]
-        non_self = [(node, target) for node, target in candidates if target != start]
-        kept = non_self if non_self else candidates[:1]
-        for node, target in kept:
+        for node, target in candidates:
             graph.add_edge(start, target)
             rows.append({"from_state": start, "to_state": target, "selected_node": node, "is_self_loop": int(start == target)})
     return graph, rows, maps
@@ -665,7 +674,8 @@ def async_features(async_truth: pd.DataFrame) -> pd.DataFrame:
             "Maximum Transient Length": int(max(transient_lengths)),
             "Diameter": int(max(shortest)) if shortest else 0,
             "Average Shortest Path Length": float(np.mean(shortest)) if shortest else 0.0,
-            "Garden of Eden Count": int(sum(d == 0 for d in in_deg)),
+            # states with no predecessor other than themselves (self-loops are part of the graph)
+            "Garden of Eden Count": int(sum(1 for s in STATES if not [p for p in graph.predecessors(s) if p != s])),
             "Common Sea Count": common,
             "Specific Part Count": 2 - common,
             "Backward Boolean Equivalence": int(all(maps["A"][s] == maps["B"][s] for s in STATES)),
@@ -694,7 +704,7 @@ def prepare_scaled(df: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray, list[str
     med = imputed.median()
     iqr = (imputed.quantile(0.75) - imputed.quantile(0.25)).replace(0, 1.0).fillna(1.0)
     scaled = ((imputed - med) / iqr).clip(-1e6, 1e6)
-    arr = scaled.to_numpy(dtype=float)
+    arr = np.array(scaled.to_numpy(dtype=float), copy=True)
     arr[~np.isfinite(arr)] = 0.0
     return scaled, arr, list(scaled.columns)
 
@@ -718,9 +728,36 @@ def axis_label(model: Any, z: np.ndarray, arr: np.ndarray, feature_names: list[s
     return "\n".join(textwrap.wrap(label, width=72, break_long_words=False))
 
 
+def cluster_label_positions(z: np.ndarray, labels: np.ndarray, n_clusters: int = 4) -> dict:
+    """Position of each in-plot cluster label: just beside the cluster centroid.
+    When two labels would be printed on top of each other (clusters that split into
+    separate groups can share a centroid), the label is moved above one of the two
+    halves of its cluster, the one farthest from the other labels."""
+    x_span = float(np.ptp(z[:, 0])) or 1.0
+    y_span = float(np.ptp(z[:, 1])) or 1.0
+    centers = {i: z[labels == i].mean(axis=0) for i in range(n_clusters)}
+    pos = {i: (centers[i][0] + 0.02 * x_span, centers[i][1] + 0.02 * y_span) for i in range(n_clusters)}
+
+    def clash(a, b) -> bool:
+        return abs(a[0] - b[0]) < 0.17 * x_span and abs(a[1] - b[1]) < 0.07 * y_span
+
+    for i in range(n_clusters):
+        others = [pos[j] for j in range(n_clusters) if j != i]
+        if not any(clash(pos[i], o) for o in others):
+            continue
+        pts = z[labels == i]
+        d = pts - centers[i]
+        axis = np.linalg.svd(d, full_matrices=False)[2][0]
+        side = d @ axis > 0
+        candidates = [pts[m].mean(axis=0) + np.array([0.0, 0.07 * y_span]) for m in (side, ~side) if m.any()]
+        pos[i] = tuple(max(candidates, key=lambda c: min(((c[0] - o[0]) / x_span) ** 2 + ((c[1] - o[1]) / y_span) ** 2 for o in others)))
+    return pos
+
+
 def add_cluster_points(ax: Any, z: np.ndarray, labels: np.ndarray) -> None:
     x_span = float(np.ptp(z[:, 0])) or 1.0
     y_span = float(np.ptp(z[:, 1])) or 1.0
+    label_xy = cluster_label_positions(z, labels, len(GOOGLE_COLORS))
     for i, color in enumerate(GOOGLE_COLORS):
         mask = labels == i
         ax.scatter(z[mask, 0], z[mask, 1], s=100, color=color, alpha=0.94, edgecolor="white", lw=0.5, label=f"Cluster {i + 1}")
@@ -734,8 +771,8 @@ def add_cluster_points(ax: Any, z: np.ndarray, labels: np.ndarray) -> None:
             width, height = 2 * np.sqrt(np.maximum(vals, 0)) * 1.6
             ax.add_patch(Ellipse(center, width, height, angle=angle, facecolor=color, alpha=0.16, edgecolor=color, lw=1.3))
         ax.text(
-            center[0] + 0.02 * x_span,
-            center[1] + 0.02 * y_span,
+            label_xy[i][0],
+            label_xy[i][1],
             f"Cluster {i + 1}",
             ha="center",
             va="center",
@@ -744,6 +781,160 @@ def add_cluster_points(ax: Any, z: np.ndarray, labels: np.ndarray) -> None:
             bbox=dict(facecolor="white", edgecolor="none", alpha=0.74, pad=1.8),
             zorder=20,
         )
+
+
+# Features preferred as the representative of a group of near-identical features
+# (they are the ones defined and discussed in the manuscript).
+HEATMAP_PREFERRED = [
+    "Number of Attractors", "Number of Fixed Points", "Number of Limit Cycles", "Max Basin Size",
+    "Basin Size Variance", "Max Attractor Length", "Derrida Coefficient", "Has Cycle",
+    "Strongly Connected", "Common Sea Count",
+]
+
+
+def cluster_feature_heatmap(scaled: pd.DataFrame, labels: np.ndarray, figure_path: Path, title: str, top: int = 12, max_corr: float = 0.9) -> pd.DataFrame:
+    """Which features distinguish the clusters (valid for every projection, needs no axes).
+
+    Each retained feature is standardized over all networks (z-score).  A cell is the mean
+    z-score of one cluster.  "Separation" is the share of the feature's variance that lies
+    between clusters (eta squared, 0 to 1); features are ordered by it.
+
+    Many descriptors carry the same information (for example the basin sizes of a network always
+    add up to the number of states).  The main figure therefore shows only non-redundant features:
+    going down the list, a feature is kept only if its absolute Pearson correlation with every
+    feature already kept is at most `max_corr`; the first `top` kept features are drawn.
+
+    Writes <figure stem>_feature_heatmap.png (main figure), <figure stem>_feature_heatmap_all.png
+    (every feature) and <figure stem>_feature_separation.csv.
+    """
+    z = (scaled - scaled.mean()) / scaled.std(ddof=0)
+    n_clusters = int(labels.max()) + 1
+    sizes = np.bincount(labels, minlength=n_clusters)
+    means = z.groupby(labels).mean()
+    separation = (means**2).mul(sizes, axis=0).sum() / len(z)
+    # ties (rounded) keep the original feature order, so the layout is the same on every machine
+    order = list(separation.round(6).sort_values(ascending=False, kind="mergesort").index)
+    means, separation = means[order], separation[order]
+
+    # non-redundant selection; among features of equal separation the preferred names come first
+    corr = scaled.corr().abs()
+    position = {name: i for i, name in enumerate(order)}
+    candidates = sorted(order, key=lambda name: (-round(float(separation[name]), 2), name not in HEATMAP_PREFERRED, position[name]))
+    kept: list[str] = []
+    redundant_with: dict[str, str] = {}
+    for name in candidates:
+        partner = next((other for other in kept if corr.loc[name, other] > max_corr), None)
+        if partner is None:
+            kept.append(name)
+        else:
+            redundant_with[name] = partner
+    shown = kept[:top]
+
+    table = means.T.copy()
+    table.columns = [f"Cluster_{i + 1}_mean_z" for i in range(n_clusters)]
+    table.insert(0, "separation_eta_squared", separation)
+    table.insert(1, "shown_in_main_figure", [name in shown for name in table.index])
+    table.insert(2, "redundant_with", [redundant_with.get(name, "") for name in table.index])
+    table.index.name = "feature"
+    table.reset_index().to_csv(figure_path.with_name(figure_path.stem + "_feature_separation.csv"), index=False, encoding="utf-8-sig")
+
+    def draw(names: list[str], path: Path, font: float, width_per_cell: float, heading: str | None) -> None:
+        k = len(names)
+        m = means[names]
+        fig, ax = plt.subplots(figsize=(max(8.0, width_per_cell * k), 4.6))
+        im = ax.imshow(m.to_numpy(), cmap="RdBu_r", vmin=-2, vmax=2, aspect="auto")
+        ax.set_xticks(range(k))
+        ax.set_xticklabels(names, rotation=35, ha="right", fontsize=font + 1)
+        ax.set_yticks(range(n_clusters))
+        ax.set_yticklabels([f"Cluster {i + 1}  (n = {sizes[i]})" for i in range(n_clusters)], fontsize=font + 1)
+        for i in range(n_clusters):
+            for j in range(k):
+                v = float(m.iat[i, j])
+                ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=font, color="white" if abs(v) > 1.25 else "#222222")
+        for j, name in enumerate(names):
+            ax.text(j, -0.72, f"{separation[name]:.2f}", ha="center", va="bottom", fontsize=font, color="#444444")
+        ax.text(-0.6, -0.72, "separation", ha="right", va="bottom", fontsize=font, color="#444444")
+        ax.set_xticks(np.arange(-0.5, k), minor=True)
+        ax.set_yticks(np.arange(-0.5, n_clusters), minor=True)
+        ax.grid(False)
+        ax.grid(which="minor", color="white", lw=2)
+        ax.tick_params(which="both", length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        if heading:
+            ax.set_title(heading, fontsize=12, loc="left", pad=24)
+        bar = fig.colorbar(im, ax=ax, fraction=0.015, pad=0.01)
+        bar.set_label("cluster mean (z-score)", fontsize=font)
+        bar.ax.tick_params(labelsize=font)
+        bar.outline.set_visible(False)
+        fig.savefig(path, dpi=300, bbox_inches="tight")
+        plt.close(fig)
+
+    draw(shown, figure_path.with_name(figure_path.stem + "_feature_heatmap.png"), 11, 0.95, None)
+    draw(order, figure_path.with_name(figure_path.stem + "_feature_heatmap_all.png"), 7, 0.75, title)
+    return table
+
+
+def attractor_regime_sankey(sync_assign: pd.DataFrame, async_assign: pd.DataFrame, path: Path) -> pd.DataFrame:
+    """Flow diagram: attractor type of every network under synchronous (left) and asynchronous
+    (right) updating.  Also writes the underlying transition table next to the figure."""
+    from matplotlib.path import Path as MplPath
+    from matplotlib.patches import PathPatch, Rectangle
+
+    left_types = ["Single fixed point", "Multiple fixed points", "Cyclic only", "Mixed (fixed point + cycle)"]
+    right_types = ["Single fixed point", "Multiple fixed points", "Cyclic only", "Mixed (fixed point + cycle)"]
+    left_text = right_text = ["Single fixed point", "Multiple fixed points", "Cyclic only", "Mixed (fixed point + cycle)"]
+    colors = ["#009E73", "#0072B2", "#E69F00", "#CC79A7"]  # Okabe-Ito, colour-blind safe
+
+    merged = sync_assign[["network_id", "Attractor_Type"]].merge(async_assign[["network_id", "Attractor_Type"]], on="network_id", suffixes=("_sync", "_async"))
+    flow = pd.crosstab(merged["Attractor_Type_sync"], merged["Attractor_Type_async"]).reindex(index=left_types, columns=right_types, fill_value=0)
+    out = flow.copy()
+    out.index.name = "synchronous_type \\ asynchronous_type"
+    out.to_csv(path.with_name(path.stem + "_transition_table.csv"), encoding="utf-8-sig")
+
+    total, gap, node_w = float(flow.to_numpy().sum()), 9.0, 0.035
+    x_left, x_right = 0.0, 1.0
+
+    def layout(sizes: np.ndarray) -> list[tuple[float, float]]:
+        spans, y = [], 0.0
+        for size in sizes:
+            spans.append((y, y + float(size)))
+            y += float(size) + gap
+        height = y - gap
+        return [(height - b, height - a) for a, b in spans]  # first type at the top
+
+    left_spans, right_spans = layout(flow.sum(axis=1).to_numpy()), layout(flow.sum(axis=0).to_numpy())
+    fig, ax = plt.subplots(figsize=(8.2, 5.4))
+    left_cursor = [top for _, top in left_spans]
+    right_cursor = [top for _, top in right_spans]
+    for i in range(4):
+        for j in range(4):
+            value = float(flow.iat[i, j])
+            if value == 0:
+                continue
+            y0_top, y1_top = left_cursor[i], right_cursor[j]
+            y0_bot, y1_bot = y0_top - value, y1_top - value
+            left_cursor[i], right_cursor[j] = y0_bot, y1_bot
+            xa, xb, xm = x_left + node_w, x_right - node_w, 0.5
+            verts = [(xa, y0_top), (xm, y0_top), (xm, y1_top), (xb, y1_top), (xb, y1_bot), (xm, y1_bot), (xm, y0_bot), (xa, y0_bot), (xa, y0_top)]
+            codes = [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4, MplPath.LINETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4, MplPath.CLOSEPOLY]
+            ax.add_patch(PathPatch(MplPath(verts, codes), facecolor=colors[i], alpha=0.30 if i == j else 0.45, edgecolor="none"))
+            if i != j:  # label the networks that change type
+                ax.text(0.5, (y0_top + y0_bot + y1_top + y1_bot) / 4, f"{int(value)}", ha="center", va="center", fontsize=10, color="#222222", bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1.2))
+    for spans, x, texts, sizes, align, tx in ((left_spans, x_left, left_text, flow.sum(axis=1), "right", -0.02), (right_spans, x_right - node_w, right_text, flow.sum(axis=0), "left", 1.02)):
+        for k, (bottom, top) in enumerate(spans):
+            ax.add_patch(Rectangle((x, bottom), node_w, top - bottom, facecolor=colors[k], edgecolor="none"))
+            ax.text(tx, (bottom + top) / 2, f"{texts[k]}\n", ha=align, va="center", fontsize=11, color="#222222")
+            ax.text(tx, (bottom + top) / 2, f"\n{int(sizes.iloc[k])}", ha=align, va="center", fontsize=13, fontweight="bold", color="#222222")
+    height = max(left_spans[0][1], right_spans[0][1])
+    ax.text(x_left + node_w / 2, height + 7, "Synchronous", ha="center", va="bottom", fontsize=12, fontweight="bold")
+    ax.text(x_right - node_w / 2, height + 7, "Asynchronous", ha="center", va="bottom", fontsize=12, fontweight="bold")
+    ax.set_xlim(-0.42, 1.42)
+    ax.set_ylim(-3, height + 16)
+    ax.axis("off")
+    fig.savefig(path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return flow
 
 
 def cluster_and_plot(df: pd.DataFrame, prefix: str, figure_path: Path) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray, list[str]]:
@@ -760,16 +951,26 @@ def cluster_and_plot(df: pd.DataFrame, prefix: str, figure_path: Path) -> tuple[
     for ax, z, title, model in zip(axes, [z_pca, z_tsne, z_umap], ["PCA", "t-SNE", "UMAP"], [pca, None, None]):
         add_cluster_points(ax, z, labels)
         ax.set_title(title, fontsize=15, pad=20)
-        ax.set_xlabel(axis_label(model, z, arr, feature_names, 1), fontsize=9)
-        ax.set_ylabel(axis_label(model, z, arr, feature_names, 2), fontsize=9)
-        ax.axhline(0, color="gray", lw=0.9, alpha=0.5, linestyle="--")
-        ax.axvline(0, color="gray", lw=0.9, alpha=0.5, linestyle="--")
+        if model is not None:
+            # PCA: the axes are linear combinations of the features and can be read.
+            ratio = model.explained_variance_ratio_
+            ax.set_xlabel(f"PC1 ({ratio[0]:.0%} of variance)\n" + axis_label(model, z, arr, feature_names, 1), fontsize=9)
+            ax.set_ylabel(f"PC2 ({ratio[1]:.0%} of variance)\n" + axis_label(model, z, arr, feature_names, 2), fontsize=9)
+            ax.axhline(0, color="gray", lw=0.9, alpha=0.5, linestyle="--")
+            ax.axvline(0, color="gray", lw=0.9, alpha=0.5, linestyle="--")
+        else:
+            # t-SNE / UMAP: the axes, the origin and the scale carry no meaning;
+            # only which points lie close to each other can be interpreted.
+            ax.set_xticks([])
+            ax.set_yticks([])
+            ax.set_xlabel("Axes have no intrinsic meaning:\nonly the proximity of points is interpretable", fontsize=9, style="italic", color="dimgray")
         ax.grid(False)
     handles, legend_labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, legend_labels, title="4 clusters", loc="center right", bbox_to_anchor=(1.02, 0.5), fontsize=11, title_fontsize=12, frameon=True, edgecolor="lightgray")
     fig.subplots_adjust(left=0.055, right=0.90, bottom=0.23, top=0.88, wspace=0.32)
     fig.savefig(figure_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
+    cluster_feature_heatmap(scaled, labels, figure_path, f"{len(feature_names)} {'synchronous' if prefix == 'sync' else 'asynchronous'} STG features by cluster")
 
     assignments = df[
         [
@@ -823,10 +1024,10 @@ def latex_tables(sync_table: pd.DataFrame, async_table: pd.DataFrame) -> str:
 \begin{{tabular}}{{lccccc}}
 \toprule
 \textbf{{Clusters}} &
-\makecell{{\textbf{{Stable}}\\\textbf{{fixed-point}}}} &
-\makecell{{\textbf{{Pure}}\\\textbf{{oscillatory}}}} &
-\makecell{{\textbf{{Complex}}\\\textbf{{composite}}}} &
-\makecell{{\textbf{{Hybrid}}\\\textbf{{multimodal}}}} &
+\makecell{{\textbf{{Single}}\\\textbf{{fixed point}}}} &
+\makecell{{\textbf{{Multiple}}\\\textbf{{fixed points}}}} &
+\makecell{{\textbf{{Cyclic}}\\\textbf{{only}}}} &
+\makecell{{\textbf{{Mixed (fixed}}\\\textbf{{point + cycle)}}}} &
 \textbf{{Total}} \\
 \midrule
 {rows(sync_table.iloc[:4])}
@@ -844,9 +1045,9 @@ def latex_tables(sync_table: pd.DataFrame, async_table: pd.DataFrame) -> str:
 \toprule
 \textbf{{Clusters}} &
 \makecell{{\textbf{{Single}}\\\textbf{{fixed point}}}} &
-\makecell{{\textbf{{Multi-attractor}}\\\textbf{{fixed-point}}}} &
-\makecell{{\textbf{{Cyclic / trap}}\\\textbf{{dominated}}}} &
-\makecell{{\textbf{{Mixed}}\\\textbf{{fixed + trap}}}} &
+\makecell{{\textbf{{Multiple}}\\\textbf{{fixed points}}}} &
+\makecell{{\textbf{{Cyclic}}\\\textbf{{only}}}} &
+\makecell{{\textbf{{Mixed (fixed}}\\\textbf{{point + cycle)}}}} &
 \textbf{{Total}} \\
 \midrule
 {rows(async_table.iloc[:4])}
@@ -978,7 +1179,7 @@ def async_attractor_states_for_network(async_truth: pd.DataFrame) -> set[str]:
 
 def save_stg_catalogue_pdf(catalogue: pd.DataFrame, sync_truth: pd.DataFrame, async_truth: pd.DataFrame,
                            sync_features_df: pd.DataFrame, async_features_df: pd.DataFrame) -> None:
-    pdf_path = OUT / "borna_final_sync_async_stg_catalogue_89.pdf"
+    pdf_path = OUT / "borna_final_sync_async_stg_catalogue_95.pdf"
     sync_transition_df = build_sync_transition_rows(sync_truth)
     async_transition_df = build_async_transition_rows(async_truth)
     sync_features_by_id = sync_features_df.set_index("network_id")
@@ -1022,56 +1223,57 @@ def save_stg_catalogue_pdf(catalogue: pd.DataFrame, sync_truth: pd.DataFrame, as
 
 def validate_final_expected_outputs(sync_df: pd.DataFrame, async_df: pd.DataFrame) -> None:
     """Validate against the final manuscript/app-verified aggregate results."""
-    if len(sync_df) != 89 or len(async_df) != 89:
-        raise RuntimeError("Expected 89 synchronous and 89 asynchronous feature rows.")
+    if len(sync_df) != 95 or len(async_df) != 95:
+        raise RuntimeError("Expected 95 synchronous and 95 asynchronous feature rows.")
     sync_counts = Counter(sync_df["Attractor_Type"])
     async_counts = Counter(async_df["Attractor_Type"])
     expected_sync = {
-        "Stable Fixed-point": 22,
-        "Pure Oscillatory": 28,
-        "Complex Composite": 23,
-        "Hybrid Multimodal": 16,
+        "Single fixed point": 24,
+        "Cyclic only": 30,
+        "Multiple fixed points": 24,
+        "Mixed (fixed point + cycle)": 17,
     }
     expected_async = {
-        "Single fixed point": 29,
-        "Multi-attractor fixed-point": 25,
-        "Cyclic / trap dominated": 28,
-        "Mixed fixed + trap": 7,
+        "Single fixed point": 31,
+        "Multiple fixed points": 26,
+        "Cyclic only": 30,
+        "Mixed (fixed point + cycle)": 8,
     }
     if dict(sync_counts) != expected_sync:
         raise RuntimeError(f"Unexpected synchronous attractor type counts: {dict(sync_counts)}")
     if dict(async_counts) != expected_async:
         raise RuntimeError(f"Unexpected asynchronous attractor type counts: {dict(async_counts)}")
     async_n_attr_counts = Counter(async_df["Number of Attractors"])
-    if dict(async_n_attr_counts) != {1: 57, 2: 25, 3: 7}:
+    if dict(async_n_attr_counts) != {1: 61, 2: 27, 3: 7}:
         raise RuntimeError(f"Unexpected asynchronous number-of-attractors counts: {dict(async_n_attr_counts)}")
 
 
 def main() -> None:
     app_rows = generate_final_network_catalogue()
     catalogue_df = pd.DataFrame(app_rows)
-    catalogue_df.to_csv(OUT / "borna_final_89_network_catalogue.csv", index=False, encoding="utf-8-sig")
+    catalogue_df.to_csv(OUT / "borna_final_95_network_catalogue.csv", index=False, encoding="utf-8-sig")
 
     sync_truth, async_truth = build_truth_tables(app_rows)
-    sync_truth.to_csv(OUT / "borna_final_sync_truth_table_89.csv", index=False, encoding="utf-8-sig")
-    async_truth.to_csv(OUT / "borna_final_async_truth_table_89.csv", index=False, encoding="utf-8-sig")
-    build_sync_transition_rows(sync_truth).to_csv(OUT / "borna_final_sync_stg_transitions_89.csv", index=False, encoding="utf-8-sig")
-    build_async_transition_rows(async_truth).to_csv(OUT / "borna_final_async_stg_transitions_89.csv", index=False, encoding="utf-8-sig")
+    sync_truth.to_csv(OUT / "borna_final_sync_truth_table_95.csv", index=False, encoding="utf-8-sig")
+    async_truth.to_csv(OUT / "borna_final_async_truth_table_95.csv", index=False, encoding="utf-8-sig")
+    build_sync_transition_rows(sync_truth).to_csv(OUT / "borna_final_sync_stg_transitions_95.csv", index=False, encoding="utf-8-sig")
+    build_async_transition_rows(async_truth).to_csv(OUT / "borna_final_async_stg_transitions_95.csv", index=False, encoding="utf-8-sig")
 
     sync_df = sync_features(sync_truth)
     async_df = async_features(async_truth)
     validate_final_expected_outputs(sync_df, async_df)
 
-    sync_df.to_csv(OUT / "borna_final_sync_features_89.csv", index=False, encoding="utf-8-sig")
-    async_df.to_csv(OUT / "borna_final_async_features_89.csv", index=False, encoding="utf-8-sig")
+    sync_df.to_csv(OUT / "borna_final_sync_features_95.csv", index=False, encoding="utf-8-sig")
+    async_df.to_csv(OUT / "borna_final_async_features_95.csv", index=False, encoding="utf-8-sig")
 
     sync_assign, _, _, sync_features_used = cluster_and_plot(sync_df, "sync", OUT / "borna_final_figure4_sync_pca_tsne_umap.png")
     async_assign, _, _, async_features_used = cluster_and_plot(async_df, "async", OUT / "borna_final_figure5_async_pca_tsne_umap.png")
+    attractor_regime_sankey(sync_assign, async_assign, OUT / "borna_final_figure_sync_async_attractor_regime_sankey.png")
     sync_assign.to_csv(OUT / "borna_final_sync_cluster_assignments.csv", index=False, encoding="utf-8-sig")
     async_assign.to_csv(OUT / "borna_final_async_cluster_assignments.csv", index=False, encoding="utf-8-sig")
 
-    sync_cols = ["Stable Fixed-point", "Pure Oscillatory", "Complex Composite", "Hybrid Multimodal"]
-    async_cols = ["Single fixed point", "Multi-attractor fixed-point", "Cyclic / trap dominated", "Mixed fixed + trap"]
+    sync_cols = ["Single fixed point", "Multiple fixed points", "Cyclic only", "Mixed (fixed point + cycle)"]
+    async_cols = ["Single fixed point", "Multiple fixed points", "Cyclic only", "Mixed (fixed point + cycle)"]
     sync_table = make_count_table(sync_assign, sync_cols)
     async_table = make_count_table(async_assign, async_cols)
     sync_table.to_csv(OUT / "borna_final_table2_sync_cluster_attractor_types.csv", index=False, encoding="utf-8-sig")
@@ -1089,7 +1291,7 @@ def main() -> None:
         "Figure 4: borna_final_figure4_sync_pca_tsne_umap.png",
         "Figure 5: borna_final_figure5_async_pca_tsne_umap.png",
         "",
-        "Catalogue PDF: borna_final_sync_async_stg_catalogue_89.pdf",
+        "Catalogue PDF: borna_final_sync_async_stg_catalogue_95.pdf",
         "",
         "Table 2:",
         sync_table.to_string(index=False),

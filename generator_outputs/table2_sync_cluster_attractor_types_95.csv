@@ -1,0 +1,6 @@
+﻿Cluster,Single fixed point,Multiple fixed points,Cyclic only,Mixed (fixed point + cycle),Total
+Cluster_1,0,15,0,8,23
+Cluster_2,24,0,4,0,28
+Cluster_3,0,0,26,0,26
+Cluster_4,0,9,0,9,18
+Total,24,24,30,17,95
